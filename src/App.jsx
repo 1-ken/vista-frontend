@@ -15,7 +15,18 @@ window.addEventListener('vite:preloadError', () => {
 const StaffLogin = lazy(() => import('./pages/StaffLogin'));
 
 const ProtectedRoute = ({ children }) => {
-  if (!localStorage.getItem('adminToken')) {
+  const token = localStorage.getItem('adminToken');
+  if (!token) return <Navigate to="/admin/login" replace />;
+  try {
+    const parts = token.split('.');
+    if (parts.length < 2) throw new Error('bad token');
+    const padded = parts[1] + '='.repeat((4 - parts[1].length % 4) % 4);
+    const payload = JSON.parse(atob(padded));
+    if (!payload.id) throw new Error('no id');
+    if (payload.exp && payload.exp * 1000 < Date.now()) throw new Error('expired');
+  } catch {
+    localStorage.removeItem('adminToken');
+    localStorage.removeItem('adminUser');
     return <Navigate to="/admin/login" replace />;
   }
   return children;

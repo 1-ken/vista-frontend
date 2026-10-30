@@ -56,6 +56,7 @@ const ALL_TABS = [
 const TopNav = ({ activeTab, setActiveTab, onLogout, notifications = [], onMobileMenu }) => {
   const [showSearch, setShowSearch] = useState(false);
   const [search, setSearch]         = useState('');
+  const adminUser = (() => { try { return JSON.parse(localStorage.getItem('adminUser') || '{}'); } catch { return {}; } })();
 
   const go = (id) => { setActiveTab(id); window.location.hash = id; };
 
@@ -173,15 +174,8 @@ const TopNav = ({ activeTab, setActiveTab, onLogout, notifications = [], onMobil
               <User size={15} className="text-accent" />
             </div>
             <div className="hidden sm:block">
-              {(() => {
-                const u = JSON.parse(localStorage.getItem('adminUser') || '{}');
-                return (
-                  <>
-                    <p className="text-[12px] font-bold text-primary leading-tight">{u.name || 'Admin'}</p>
-                    <p className="text-[10px] text-primary/35 uppercase tracking-widest">{u.role || 'Admin'}</p>
-                  </>
-                );
-              })()}
+              <p className="text-[12px] font-bold text-primary leading-tight">{adminUser.name || 'Admin'}</p>
+              <p className="text-[10px] text-primary/35 uppercase tracking-widest">{adminUser.role || 'SUPER ADMIN'}</p>
             </div>
           </div>
 

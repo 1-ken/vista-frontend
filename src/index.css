@@ -157,13 +157,47 @@
   animation: gradient-shift 3s ease infinite;
 }
 
+/* Ampersands site-wide in Times New Roman */
+*::before,
+*::after {
+  font-family: inherit;
+}
+
+.amp,
+body *:not(script):not(style) {
+  /* handled via JS-free CSS trick below */
+}
+
+/* All & characters rendered in Times New Roman */
+@font-face {
+  font-family: 'AmpersandTNR';
+  src: local('Times New Roman'), local('TimesNewRoman'), local('Times');
+  unicode-range: U+0026;
+}
+
+body {
+  font-family: 'AmpersandTNR', "Open Sans", "Satoshi", sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  @apply bg-white text-dark font-sans antialiased selection:bg-accent selection:text-white;
+  @apply bg-white text-dark antialiased selection:bg-accent selection:text-white;
+  font-family: 'AmpersandTNR', "Open Sans", "Satoshi", sans-serif;
   overflow-x: hidden;
+}
+
+/* Tours page & Three Worlds section — full Times New Roman */
+.tours-page,
+.three-worlds {
+  font-family: 'Times New Roman', Times, serif !important;
+}
+
+.tours-page *,
+.three-worlds * {
+  font-family: 'Times New Roman', Times, serif !important;
 }
 
 h1, h2, h3, h4, h5, h6, .font-serif {

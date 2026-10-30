@@ -1,12 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
 
 import skuVideo from '../assets/sku.mp4';
-import postVideo from '../assets/post.mp4'; // NEW VIDEO
 import airVideo from '../assets/air.mp4';
-import img2 from '../assets/p9.jpg';
 
 const slides = [
   {
@@ -34,7 +31,6 @@ const slides = [
 const Hero = ({ skipBrandIntro = false }) => {
   const [index, setIndex] = useState(0);
   const [intro, setIntro] = useState(!skipBrandIntro);
-  const navigate = useNavigate();
 
   useEffect(() => {
     if (skipBrandIntro) return;
@@ -91,10 +87,10 @@ const Hero = ({ skipBrandIntro = false }) => {
             exit={{ opacity: 0 }}
           >
             <div>
-              <h1 className="text-6xl md:text-9xl font-serif">
+              <p className="text-6xl md:text-9xl font-serif">
                 Beyond
                 <span className="italic text-accent"> Ordinary</span>
-              </h1>
+              </p>
             </div>
           </motion.div>
         )}
@@ -109,60 +105,42 @@ const Hero = ({ skipBrandIntro = false }) => {
             transition={{ duration: 1.5, ease: 'easeOut' }}
             className="max-w-5xl"
           >
-            <p className="text-accent tracking-[0.6em] text-xs md:text-sm mb-12 uppercase font-bold">
+            <p className="text-accent tracking-[0.6em] text-xs md:text-sm mb-6 uppercase font-bold">
               Hallmark of Luxury Travel
             </p>
 
-            <div className="flex flex-col md:flex-row items-center justify-center gap-6 mt-12">
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-white leading-tight tracking-tight mb-12">
+              Luxury African Safaris &amp;<br />
+              <span className="italic text-accent">Bespoke Travel Experiences</span>
+            </h1>
+
+            <div className="flex flex-col md:flex-row items-center justify-center gap-6">
               {index === 0 && (
-                <motion.button
-                  whileHover={{
-                    scale: 1.05,
-                    backgroundColor: '#c8a248',
-                    color: '#fff',
-                  }}
-                  onClick={() => navigate('/corporate')}
-                  className="px-10 py-4 border border-white/30 rounded-full text-[10px] uppercase tracking-[0.3em] font-bold transition-all backdrop-blur-sm bg-white/5"
+                <Link
+                  to="/corporate"
+                  className="px-10 py-4 border border-white/30 rounded-full text-[10px] uppercase tracking-[0.3em] font-bold transition-all backdrop-blur-sm bg-white/5 text-white hover:bg-accent hover:border-accent"
                 >
                   Corporate Travels
-                </motion.button>
+                </Link>
               )}
-
-              <motion.button
-                whileHover={{
-                  scale: 1.05,
-                  backgroundColor: '#c8a248',
-                  color: '#fff',
-                }}
-                onClick={() => navigate('/tours')}
-                className="px-10 py-4 border border-white/30 rounded-full text-[10px] uppercase tracking-[0.3em] font-bold transition-all backdrop-blur-sm bg-white/5"
+              <Link
+                to="/tours"
+                className="px-10 py-4 border border-white/30 rounded-full text-[10px] uppercase tracking-[0.3em] font-bold transition-all backdrop-blur-sm bg-white/5 text-white hover:bg-accent hover:border-accent"
               >
                 Our Experiences
-              </motion.button>
-
-              <motion.button
-                whileHover={{
-                  scale: 1.05,
-                  backgroundColor: '#c8a248',
-                  color: '#fff',
-                }}
-                onClick={() => navigate('/appointments')}
-                className="px-10 py-4 border border-white/30 rounded-full text-[10px] uppercase tracking-[0.3em] font-bold transition-all backdrop-blur-sm bg-white/5"
+              </Link>
+              <Link
+                to="/appointments"
+                className="px-10 py-4 border border-white/30 rounded-full text-[10px] uppercase tracking-[0.3em] font-bold transition-all backdrop-blur-sm bg-white/5 text-white hover:bg-accent hover:border-accent"
               >
                 Plan Your Journey
-              </motion.button>
-
-              <motion.button
-                whileHover={{
-                  scale: 1.05,
-                  backgroundColor: '#c8a248',
-                  color: '#fff',
-                }}
-                onClick={() => navigate('/blogs')}
-                className="px-10 py-4 border border-white/30 rounded-full text-[10px] uppercase tracking-[0.3em] font-bold transition-all backdrop-blur-sm bg-white/5"
+              </Link>
+              <Link
+                to="/blogs"
+                className="px-10 py-4 border border-white/30 rounded-full text-[10px] uppercase tracking-[0.3em] font-bold transition-all backdrop-blur-sm bg-white/5 text-white hover:bg-accent hover:border-accent"
               >
                 Updates and News
-              </motion.button>
+              </Link>
             </div>
           </motion.div>
         </div>

@@ -48,6 +48,8 @@ const DashboardHome = () => {
 
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good Morning' : hour < 17 ? 'Good Afternoon' : 'Good Evening';
+  const adminUser = (() => { try { return JSON.parse(localStorage.getItem('adminUser') || '{}'); } catch { return {}; } })();
+  const adminName = adminUser.name || 'Admin';
 
   const barData  = [42, 58, 37, 82, 54, 91, 67, 74, 49, 88, 71, 96];
   const months   = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -56,7 +58,7 @@ const DashboardHome = () => {
   useEffect(() => {
     Promise.all([
       api.get('/admin/stats'),
-      api.get('/bookings?limit=50&page=1'),
+      api.get('/bookings?limit=6&page=1'),
     ]).then(([s, b]) => {
       setStats(s.data || {});
       setBookings(listItemsFromResponse(b).slice(0, 6));
@@ -95,7 +97,7 @@ const DashboardHome = () => {
           style={{ backgroundImage: 'radial-gradient(circle at 80% 50%, #c8a248 0%, transparent 55%)' }} />
         <div className="relative z-10">
           <p className="text-accent text-[11px] font-black uppercase tracking-[0.3em] mb-1">{greeting}</p>
-          <h2 className="text-white font-serif text-2xl md:text-3xl">Welcome back, <span className="text-accent italic">Admin</span></h2>
+          <h2 className="text-white font-serif text-2xl md:text-3xl">Welcome back, <span className="text-accent italic">{adminName}</span></h2>
           <p className="text-white/40 text-sm mt-1">Here's what's happening at VistaVoyage today.</p>
         </div>
         <div className="hidden md:flex items-center gap-6 relative z-10">

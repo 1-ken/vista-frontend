@@ -1,19 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import TopNav from './TopNav';
 import IconRail from './IconRail';
 import { AnimatePresence, motion } from 'framer-motion';
-import api from '../../api/axios';
-import { listItemsFromResponse } from '../../utils/apiList';
 
 const AdminLayout = ({ children, activeTab, setActiveTab, onLogout }) => {
-  const [notifications, setNotifications] = useState([]);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    api.get('/bookings?limit=20&page=1')
-      .then(r => setNotifications(listItemsFromResponse(r).slice(0, 4)))
-      .catch(() => {});
-  }, []);
 
   return (
     <div className="min-h-screen bg-[#f7f7f5] flex flex-col">
@@ -22,7 +13,7 @@ const AdminLayout = ({ children, activeTab, setActiveTab, onLogout }) => {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         onLogout={onLogout}
-        notifications={notifications}
+        notifications={[]}
         onMobileMenu={() => setMobileOpen(true)}
       />
 

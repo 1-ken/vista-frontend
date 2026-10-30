@@ -55,7 +55,7 @@ const WORLDS = [
 
 export default function ThreeWorldsSection() {
   return (
-    <section className="relative bg-white py-24 md:py-32 px-6 overflow-hidden">
+    <section className="relative bg-white py-24 md:py-32 px-6 overflow-hidden three-worlds">
       {/* Subtle warm luxury backdrop elements */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[#c8a248]/5 blur-[160px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full bg-neutral-100/60 blur-[160px] pointer-events-none" />

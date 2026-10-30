@@ -22,11 +22,30 @@ import SecurityView         from '../components/Admin/SecurityView';
 import SettingsView         from '../components/Admin/SettingsView';
 
 const AdminDashboard = () => {
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const getHash = () => window.location.hash.replace('#', '') || 'dashboard';
+  const [activeTab, setActiveTab] = useState(getHash);
 
   useEffect(() => {
-    const hash = window.location.hash.replace('#', '');
-    if (hash) setActiveTab(hash);
+    // Auth guard
+    const token = localStorage.getItem('adminToken');
+    if (!token) { window.location.replace('/admin/login'); return; }
+    try {
+      const parts = token.split('.');
+      if (parts.length < 2) throw new Error();
+      const padded = parts[1] + '='.repeat((4 - parts[1].length % 4) % 4);
+      const payload = JSON.parse(atob(padded));
+      if (!payload.id) throw new Error();
+      if (payload.exp && payload.exp * 1000 < Date.now()) throw new Error();
+    } catch {
+      localStorage.removeItem('adminToken');
+      localStorage.removeItem('adminUser');
+      window.location.replace('/admin/login');
+      return;
+    }
+    // Hash listener
+    const onHash = () => setActiveTab(getHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
   const render = () => {

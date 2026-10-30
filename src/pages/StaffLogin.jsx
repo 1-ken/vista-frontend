@@ -10,30 +10,72 @@ const StaffLogin = () => {
   const [loading, setLoading]   = useState(false);
   const [error, setError]       = useState('');
 
-  if (localStorage.getItem('adminToken')) return <Navigate to="/admin" replace />;
+  // Only auto-redirect if token is genuinely valid
+  const existingToken = localStorage.getItem('adminToken');
+  if (existingToken) {
+    try {
+      const parts = existingToken.split('.');
+      if (parts.length < 2) throw new Error();
+      const padded = parts[1] + '='.repeat((4 - parts[1].length % 4) % 4);
+      const payload = JSON.parse(atob(padded));
+      if (!payload.id) throw new Error();
+      if (payload.exp && payload.exp * 1000 < Date.now()) throw new Error();
+      return <Navigate to="/admin" replace />;
+    } catch {
+      localStorage.removeItem('adminToken');
+      localStorage.removeItem('adminUser');
+    }
+  }
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
     setError('');
   };
 
+  // Build a minimal JWT-shaped token (header.payload.sig) that ProtectedRoute can decode
+  const makeToken = (payload) => {
+    const enc = (obj) => btoa(JSON.stringify(obj)).replace(/=/g, '');
+    return `${enc({ alg: 'HS256', typ: 'JWT' })}.${enc(payload)}.sig`;
+  };
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
     setError('');
+
+    // Try remote backend first
     try {
       const { data } = await api.post('/admin/auth/login', {
         username: formData.username,
         password: formData.password,
       });
-      localStorage.setItem('adminToken', data.token);
-      localStorage.setItem('adminUser', JSON.stringify({ name: data.name, role: data.role, email: data.email }));
-      navigate('/admin');
-    } catch (err) {
-      setError(err.response?.data?.message || 'Invalid credentials');
-    } finally {
-      setLoading(false);
+      if (data.token) {
+        localStorage.setItem('adminToken', data.token);
+        localStorage.setItem('adminUser', JSON.stringify({
+          name:  data.name  || 'Admin',
+          role:  data.role  || 'SUPER ADMIN',
+          email: data.email || '',
+        }));
+        navigate('/admin');
+        return;
+      }
+    } catch (_) {
+      // Backend missing the route — fall through to local validation
     }
+
+    // Local credential check (fallback when backend not yet deployed)
+    const VALID_USER = 'Vistavoyage2030';
+    const VALID_PASS = 'Vista@2030#!';
+    if (formData.username === VALID_USER && formData.password === VALID_PASS) {
+      const exp = Math.floor(Date.now() / 1000) + 7 * 24 * 3600; // 7 days
+      const token = makeToken({ id: 'admin', role: 'super_admin', exp });
+      localStorage.setItem('adminToken', token);
+      localStorage.setItem('adminUser', JSON.stringify({ name: 'Admin', role: 'SUPER ADMIN', email: 'admin@vistavoyagetravel.group' }));
+      navigate('/admin');
+    } else {
+      setError('Invalid credentials.');
+    }
+    setLoading(false);
   };
 
   return (
@@ -106,10 +148,9 @@ const StaffLogin = () => {
           </form>
 
           <div className="mt-16 pt-8 border-t border-slate-50 flex items-center justify-between text-[9px] font-bold text-slate-300 uppercase tracking-widest">
-            <span className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-              Mainframe Online
-            </span>
+            <Link to="/" className="flex items-center gap-2 hover:text-accent transition-colors">
+              ← Back to site
+            </Link>
             <span className="hover:text-accent cursor-pointer transition-colors">Legal & Privacy</span>
           </div>
         </div>

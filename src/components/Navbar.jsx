@@ -98,178 +98,118 @@ const REAL_WORLDS = [
   },
 ];
 
-const FEATURED = {
-  image: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800&q=80',
-  label: 'Signature Day Escape',
-  title: 'The Nairobi Experience',
-  sub: '12 Hours · One City. A thousand impressions.',
-  price: 'From $350 pp',
-  path: '/travel/the-nairobi-experience',
-};
+// ─── Mega Menu ────────────────────────────────────────────────────────────────
+const menuStyle = { fontFamily: '"Times New Roman", Times, serif', fontSize: '14px' };
+const colHead = { fontFamily: '"Times New Roman", Times, serif', fontSize: '14px', fontWeight: '600', letterSpacing: '0.04em', color: '#0B3D2E' };
+const linkStyle = { fontFamily: '"Times New Roman", Times, serif', fontSize: '14px', fontWeight: '400', color: '#333' };
 
-// ─── Mega Menu (Standard Bespoke Luxury - Pristine White) ────────────────────
 function ToursMegaMenu({ onClose }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 10 }}
-      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[1040px] max-w-[96vw]"
+      exit={{ opacity: 0, y: 6 }}
+      transition={{ duration: 0.18, ease: 'easeOut' }}
+      className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-[860px] max-w-[96vw]"
       style={{ zIndex: 200 }}
     >
-      <div className="bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.12)] border border-neutral-100 overflow-hidden flex flex-col">
+      <div className="bg-white border border-neutral-200 shadow-[0_8px_32px_rgba(0,0,0,0.09)]" style={menuStyle}>
 
-        {/* 3 Travel Worlds Header in Mega Menu */}
-        <div className="bg-neutral-50/90 px-7 py-3.5 flex items-center justify-between border-b border-neutral-100">
-          <div className="flex items-center gap-8">
-            <Link
-              to="/tours?world=experience"
-              onClick={onClose}
-              className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-600 hover:text-neutral-900 transition-colors"
-            >
-              <span className="text-[#b88a24] font-mono font-bold">01</span>
-              <span>Experiences</span>
-              <span className="text-[10px] text-neutral-400 font-normal">(4–12h)</span>
-            </Link>
-            <Link
-              to="/tours?world=journey"
-              onClick={onClose}
-              className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-600 hover:text-neutral-900 transition-colors"
-            >
-              <span className="text-[#b88a24] font-mono font-bold">02</span>
-              <span>Journeys</span>
-              <span className="text-[10px] text-neutral-400 font-normal">(Safaris)</span>
-            </Link>
-            <Link
-              to="/tours?world=worldwide"
-              onClick={onClose}
-              className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-600 hover:text-neutral-900 transition-colors"
-            >
-              <span className="text-[#b88a24] font-mono font-bold">03</span>
-              <span>Worldwide</span>
-              <span className="text-[10px] text-neutral-400 font-normal">(Global)</span>
-            </Link>
-          </div>
-          <Link
-            to="/contact"
-            onClick={onClose}
-            className="text-xs font-bold uppercase tracking-widest text-[#b88a24] hover:text-neutral-900 transition-colors flex items-center gap-1.5"
-          >
-            <span>Bespoke Atelier</span>
-            <ArrowRight size={11} />
-          </Link>
-        </div>
+        {/* Four columns */}
+        <div className="grid grid-cols-4">
 
-        {/* Main Grid: 3 Worlds + Featured Showcase */}
-        <div className="grid grid-cols-12 divide-x divide-neutral-100 p-2">
-          {REAL_WORLDS.map((world) => (
-            <div key={world.id} className="col-span-3 px-5 py-5 flex flex-col justify-between">
-              <div>
-                {/* World Header */}
-                <div className="mb-4">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[#b88a24] text-xs font-mono font-bold tracking-wider">{world.number}</span>
-                    <span className="text-[11px] font-black uppercase tracking-[0.22em] text-neutral-900">
-                      {world.title}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-neutral-400 font-serif italic mt-0.5">
-                    {world.tagline}
-                  </p>
-                </div>
-
-                {/* Tour Items */}
-                <div className="space-y-2.5">
-                  {world.items.map((item) => (
-                    <Link
-                      key={item.name}
-                      to={item.path}
-                      onClick={onClose}
-                      className="group/item block p-2.5 -mx-2 rounded-xl hover:bg-neutral-50 transition-all duration-200"
-                    >
-                      <div className="flex items-start justify-between gap-1.5 mb-0.5">
-                        <span className="font-serif text-[13px] font-semibold text-neutral-900 group-hover/item:text-[#b88a24] transition-colors leading-snug">
-                          {item.name}
-                        </span>
-                        <span className="text-[10px] text-[#b88a24] font-bold whitespace-nowrap pl-1">
-                          {item.price}
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-neutral-500 group-hover/item:text-neutral-700 line-clamp-1 leading-normal transition-colors">
-                        {item.desc}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* View all in this world */}
-              <Link
-                to={world.explorePath}
-                onClick={onClose}
-                className="inline-flex items-center gap-1.5 mt-5 text-[11px] font-bold uppercase tracking-wider text-[#b88a24] hover:text-neutral-900 transition-colors pt-3 border-t border-neutral-100"
-              >
-                <span>View {world.title}</span>
-                <ArrowRight size={10} />
+          {/* Col 1 — Experiences */}
+          <div className="px-8 py-7 border-r border-neutral-100">
+            <p style={colHead} className="mb-5">Experiences</p>
+            <div className="space-y-3">
+              {REAL_WORLDS[0].items.map(item => (
+                <Link key={item.name} to={item.path} onClick={onClose}
+                  className="block hover:text-[#C8A24A] transition-colors duration-150"
+                  style={linkStyle}>
+                  {item.name}
+                </Link>
+              ))}
+              <Link to="/tours?world=experience" onClick={onClose}
+                className="block pt-3 mt-1 border-t border-neutral-100 hover:text-[#C8A24A] transition-colors duration-150"
+                style={{ ...linkStyle, color: '#C8A24A' }}>
+                All Experiences →
               </Link>
             </div>
-          ))}
+          </div>
 
-          {/* Featured panel (Spotlight for The Nairobi Experience) */}
-          <div className="col-span-3 p-2">
-            <div className="relative h-full min-h-[310px] rounded-xl overflow-hidden flex flex-col justify-end p-5 shadow-sm">
-              <img
-                src={FEATURED.image}
-                alt={FEATURED.title}
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />
-              
-              <div className="relative z-10 flex flex-col">
-                <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#c8a248] mb-1">
-                  {FEATURED.label}
-                </span>
-                <h4
-                  style={{ color: '#ffffff' }}
-                  className="font-serif text-[#ffffff] text-base leading-snug font-bold mb-1"
-                >
-                  {FEATURED.title}
-                </h4>
-                <p
-                  style={{ color: '#ffffff' }}
-                  className="text-[#ffffff] text-[10px] mb-1 font-serif italic"
-                >
-                  {FEATURED.sub}
-                </p>
-                <p className="text-[#f6d884] text-[11px] font-bold mb-3">
-                  {FEATURED.price}
-                </p>
-                <Link
-                  to={FEATURED.path}
-                  onClick={onClose}
-                  className="inline-flex items-center justify-center gap-1.5 bg-[#c8a248] text-neutral-950 text-[9px] font-black uppercase tracking-[0.2em] px-4 py-2.5 rounded-full hover:bg-white hover:text-black transition-all w-full shadow-md font-bold"
-                >
-                  <span>Explore 12 Hours</span>
-                  <ArrowRight size={10} />
+          {/* Col 2 — Journeys */}
+          <div className="px-8 py-7 border-r border-neutral-100">
+            <p style={colHead} className="mb-5">Journeys</p>
+            <div className="space-y-3">
+              {REAL_WORLDS[1].items.map(item => (
+                <Link key={item.name} to={item.path} onClick={onClose}
+                  className="block hover:text-[#C8A24A] transition-colors duration-150"
+                  style={linkStyle}>
+                  {item.name}
                 </Link>
-              </div>
+              ))}
+              <Link to="/tours?world=journey" onClick={onClose}
+                className="block pt-3 mt-1 border-t border-neutral-100 hover:text-[#C8A24A] transition-colors duration-150"
+                style={{ ...linkStyle, color: '#C8A24A' }}>
+                All Journeys →
+              </Link>
+            </div>
+          </div>
+
+          {/* Col 3 — Worldwide */}
+          <div className="px-8 py-7 border-r border-neutral-100">
+            <p style={colHead} className="mb-5">Worldwide</p>
+            <div className="space-y-3">
+              {REAL_WORLDS[2].items.map(item => (
+                <Link key={item.name} to={item.path} onClick={onClose}
+                  className="block hover:text-[#C8A24A] transition-colors duration-150"
+                  style={linkStyle}>
+                  {item.name}
+                </Link>
+              ))}
+              <Link to="/tours?world=worldwide" onClick={onClose}
+                className="block pt-3 mt-1 border-t border-neutral-100 hover:text-[#C8A24A] transition-colors duration-150"
+                style={{ ...linkStyle, color: '#C8A24A' }}>
+                All Worldwide →
+              </Link>
+            </div>
+          </div>
+
+          {/* Col 4 — Bespoke Atelier */}
+          <div className="px-8 py-7 bg-[#faf9f6]">
+            <p style={colHead} className="mb-5">Bespoke Atelier</p>
+            <p style={{ ...linkStyle, color: '#666', lineHeight: '1.65' }} className="mb-5">
+              Every journey we design is built entirely around you — your dates, your pace, your vision.
+            </p>
+            <div className="space-y-3">
+              <Link to="/contact" onClick={onClose}
+                className="block hover:text-[#C8A24A] transition-colors duration-150"
+                style={linkStyle}>
+                Enquire Now →
+              </Link>
+              <Link to="/appointments" onClick={onClose}
+                className="block hover:text-[#C8A24A] transition-colors duration-150"
+                style={linkStyle}>
+                Book a Consultation
+              </Link>
+              <Link to="/corporate" onClick={onClose}
+                className="block hover:text-[#C8A24A] transition-colors duration-150"
+                style={linkStyle}>
+                Corporate Travel
+              </Link>
             </div>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="bg-neutral-50 px-7 py-3 flex items-center justify-between border-t border-neutral-100">
-          <span className="text-[11px] text-neutral-400 font-medium">
-            9 Signature Packages Across Kenya, South Africa, UAE & Rwanda
+        <div className="px-8 py-4 border-t border-neutral-100 flex items-center justify-between">
+          <span style={{ ...linkStyle, color: '#999', fontSize: '13px' }}>
+            Destinations across Kenya, Tanzania, South Africa, Rwanda, UAE and beyond.
           </span>
-          <Link
-            to="/tours"
-            onClick={onClose}
-            className="text-[11px] font-bold uppercase tracking-wider text-[#b88a24] hover:text-neutral-900 transition-colors flex items-center gap-1.5"
-          >
-            <span>Browse Full Portfolio</span>
-            <ArrowRight size={10} />
+          <Link to="/tours" onClick={onClose}
+            className="hover:text-[#0B3D2E] transition-colors duration-150"
+            style={{ ...linkStyle, color: '#C8A24A', fontSize: '13px' }}>
+            Browse Full Portfolio →
           </Link>
         </div>
 

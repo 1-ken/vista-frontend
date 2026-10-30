@@ -22,8 +22,8 @@ const Home = () => {
   const [splash, setSplash] = useState(true);
 
   useSEO(
-    'Luxury African Safaris & Bespoke Travel',
-    'VistaVoyage Travel Group crafts bespoke luxury safaris across Kenya, Tanzania, Uganda, Rwanda, South Africa and UAE. Private itineraries, expert guides, 5-star lodges.',
+    'VistaVoyage Travel Group | Luxury Safaris & Bespoke Travel',
+    'Discover exceptional African safaris and bespoke luxury travel with VistaVoyage Travel Group. Explore extraordinary destinations, personalised journeys and professional travel management services.',
     '/',
     undefined,
     [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA, LOCAL_BUSINESS_SCHEMA]

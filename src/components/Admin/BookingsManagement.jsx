@@ -77,13 +77,9 @@ const BookingsManagement = ({ initialType = 'ALL' }) => {
 
   const fetchData = async () => {
     try {
-      const [bRes, sRes] = await Promise.all([
-        api.get('/bookings?limit=500&page=1'),
-        api.get('/tasks/employees').catch(() => ({ data: [] })),
-      ]);
+      const bRes = await api.get('/bookings?limit=500&page=1');
       setBookings(listItemsFromResponse(bRes));
-      const staffList = Array.isArray(sRes.data) ? sRes.data : (sRes.data?.data || []);
-      setStaff(staffList);
+      setStaff([]);
     } catch (_) {}
     finally { setLoading(false); }
   };

@@ -66,7 +66,7 @@ const DestinationsGrid = () => {
                       <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end">
                         <div>
                           <p className="text-white text-xs tracking-widest mb-1">{dest.tours}</p>
-                          <h4 className="text-xl text-white font-serif">{dest.name}</h4>
+                          <h3 className="text-xl text-white font-serif">{dest.name}</h3>
                         </div>
                       </div>
 
@@ -124,7 +124,7 @@ const DestinationsGrid = () => {
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition"></div>
 
                 <div className="absolute bottom-3 left-3">
-                  <p className="dark-black font-serif">{item.name}</p>
+                  <p className="text-white font-serif">{item.name}</p>
                 </div>
 
               </div>
@@ -137,9 +137,9 @@ const DestinationsGrid = () => {
         {/* CTA */}
         <Reveal delay={0.5}>
           <div className="mt-24 text-center">
-            <button className="bg-black text-white px-10 py-4 rounded-full text-xs uppercase tracking-[0.2em] font-bold hover:bg-accent transition-all duration-500">
+            <Link to="/tours" className="inline-block bg-black text-white px-10 py-4 rounded-full text-xs uppercase tracking-[0.2em] font-bold hover:bg-accent transition-all duration-500">
               Explore Our Full Portfolio
-            </button>
+            </Link>
           </div>
         </Reveal>
 

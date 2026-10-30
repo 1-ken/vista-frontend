@@ -23,7 +23,7 @@ export function useSEO(
   useEffect(() => {
     // ── Title ──────────────────────────────────────────────────────────────
     const fullTitle = title
-      ? `${title} | ${SITE_NAME}`
+      ? (title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`)
       : `${SITE_NAME} | Premier Luxury Travel & Bespoke African Safaris`;
 
     document.title = fullTitle;
@@ -62,20 +62,18 @@ export function useSEO(
       el.setAttribute('href', href);
     };
 
-    // ── Helper: upsert JSON-LD ─────────────────────────────────────────────
+    // ── Helper: upsert JSON-LD (one <script> per schema) ──────────────────
     const setSchema = (data) => {
-      const id = 'seo-schema-ld';
-
-      let el = document.getElementById(id);
-
-      if (!el) {
-        el = document.createElement('script');
-        el.id = id;
+      // Remove previously injected schema scripts
+      document.querySelectorAll('script[data-seo-schema]').forEach(el => el.remove());
+      const schemas = Array.isArray(data) ? data : [data];
+      schemas.forEach((schema, i) => {
+        const el = document.createElement('script');
+        el.setAttribute('data-seo-schema', String(i));
         el.type = 'application/ld+json';
+        el.textContent = JSON.stringify(schema);
         document.head.appendChild(el);
-      }
-
-      el.textContent = JSON.stringify(data);
+      });
     };
 
     const canonicalUrl = canonical
@@ -130,6 +128,24 @@ export function useSEO(
     );
 
     setMeta(
+      'meta[property="og:image:width"]',
+      'content',
+      '1200'
+    );
+
+    setMeta(
+      'meta[property="og:image:height"]',
+      'content',
+      '630'
+    );
+
+    setMeta(
+      'meta[property="og:image:type"]',
+      'content',
+      'image/jpeg'
+    );
+
+    setMeta(
       'meta[property="og:type"]',
       'content',
       'website'
@@ -181,11 +197,7 @@ export function useSEO(
 
     // ── Cleanup ────────────────────────────────────────────────────────────
     return () => {
-      const el = document.getElementById('seo-schema-ld');
-
-      if (el) {
-        el.remove();
-      }
+      document.querySelectorAll('script[data-seo-schema]').forEach(el => el.remove());
     };
   }, [
     title,

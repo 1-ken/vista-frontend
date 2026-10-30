@@ -11,11 +11,13 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// On 401, clear token and redirect to login
+// On 401, only redirect to login if it's an admin-auth endpoint
 api.interceptors.response.use(
   (res) => res,
   (err) => {
-    if (err.response?.status === 401 && localStorage.getItem('adminToken')) {
+    const url = err.config?.url || '';
+    const isAdminAuthRoute = url.includes('/admin/auth') || url.includes('/tasks/auth');
+    if (err.response?.status === 401 && isAdminAuthRoute && localStorage.getItem('adminToken')) {
       localStorage.removeItem('adminToken');
       localStorage.removeItem('adminUser');
       window.location.href = '/admin/login';

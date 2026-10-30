@@ -19,7 +19,7 @@ const SafariRallySection = () => {
             <div className="overflow-hidden rounded-[32px] shadow-2xl">
               <img
                 src={wrcSafariRallyImage}
-                alt="WRC Safari Rally Kenya 2025 — luxury viewing experience"
+                alt="WRC Safari Rally Kenya — luxury viewing experience"
                 loading="lazy"
                 className="w-full h-[620px] object-cover hover:scale-105 transition duration-700"
               />
@@ -51,7 +51,7 @@ const SafariRallySection = () => {
 
               <h3 className="text-3xl font-bold text-[#111] mb-4 leading-tight">
                 Safari Rally <br />
-                Kenya 2025
+                Kenya
               </h3>
 
               <p className="text-[#666] leading-relaxed">

@@ -264,7 +264,7 @@ const ToursPage = ({ defaultSearch = '' }) => {
   const isFiltering = q || activeTag !== 'All' || activeWorld !== 'all' || activeFilter !== 'all';
 
   return (
-    <div className="bg-white text-black overflow-hidden">
+    <div className="bg-white text-black overflow-hidden tours-page">
       <Navbar />
 
       {/* ── HERO ── */}
