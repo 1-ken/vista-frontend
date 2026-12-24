@@ -20,6 +20,7 @@ import GalleryAdminView    from '../components/Admin/GalleryAdminView';
 import PropertiesManagement from '../components/Admin/PropertiesManagement';
 import SecurityView         from '../components/Admin/SecurityView';
 import SettingsView         from '../components/Admin/SettingsView';
+import HeroManagement       from '../components/Admin/HeroManagement';
 
 const AdminDashboard = () => {
   const getHash = () => window.location.hash.replace('#', '') || 'dashboard';
@@ -69,6 +70,7 @@ const AdminDashboard = () => {
       case 'edutravel':     return <EduAdminView />;
       case 'invoice':       return <BillingView />;
       case 'gallery':       return <GalleryAdminView />;
+      case 'hero':          return <HeroManagement />;
       case 'reports':       return <ComingSoon label="Reports" />;
       case 'security':      return <SecurityView />;
       case 'settings':      return <SettingsView />;

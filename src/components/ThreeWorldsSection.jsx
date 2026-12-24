@@ -1,190 +1,293 @@
+
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, Clock, Compass, Globe, ShieldCheck } from 'lucide-react';
+import {
+  ArrowRight,
+  Clock,
+  Compass,
+  Globe,
+} from 'lucide-react';
 import Reveal from './Reveal';
-import cappImg from '../assets/capp.jpg';
+
+// YOUR LOCAL ASSETS
+import experiencesImage from '../assets/closeup.JPG';
+import journeysImage from '../assets/Maasai.jpeg';
+import worldwideImage from '../assets/capp.jpg';
+import bespokeImage from '../assets/Lamu Cultural Festival.jpeg';
 
 const WORLDS = [
   {
     number: '01',
     category: 'EXPERIENCES',
-    title: '12 Hours Can Change the Way You See a City.',
-    tagline: 'Live the Moment · 4–12 Hours',
-    description: 'A collection of carefully designed day experiences for travellers who want to discover more without committing to a multi-day itinerary. Perfect for airport layovers, conference visitors, couples, and day escapes.',
+    subtitle: 'Make Every Hour Count',
+    title: 'Discover More. Experience More.',
+    duration: '4–12 HOURS',
+    description:
+      'Make the most of your time with carefully planned day experiences. From Nairobi city discoveries and wildlife encounters to heritage trails, enjoy memorable experiences without committing to a multi-day holiday.',
     features: [
-      'The Nairobi Experience — 12 Hours ($350)',
-      'Nairobi Wildlife Escape — 6 Hours',
-      'The Karen Heritage & Artisan Trail — 5 Hours',
+      'The Nairobi Experience | 12 Hours',
+      'Nairobi Wildlife Escape | 6 Hours',
+      'Karen Heritage & Artisan Trail | 5 Hours',
     ],
-    image: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?q=80&w=1200&auto=format&fit=crop',
+    image: experiencesImage,
+    imageAlt: 'Wildlife experience in Kenya',
     link: '/tours?world=experience',
-    accentColor: '#c8a248',
+    icon: Clock,
   },
   {
     number: '02',
     category: 'JOURNEYS',
-    title: 'Go Beyond the Ordinary.',
-    tagline: 'Go Deeper · Ready-to-Depart & Bespoke',
-    description: 'From the sweeping plains of the Maasai Mara to the turquoise shores of Diani and the elephant herds of Amboseli, discover thoughtfully crafted multi-day journeys across Africa.',
+    subtitle: 'Explore Beyond the Expected',
+    title: 'Africa, Beautifully Explored.',
+    duration: 'MULTI-DAY JOURNEYS',
+    description:
+      'From the iconic plains of the Maasai Mara to Amboseli and the Kenyan coast, discover thoughtfully planned safaris and holidays that bring together exceptional destinations, accommodation and experiences.',
     features: [
-      'Exclusive Maasai Mara Luxury Safari (5 Days)',
-      'Amboseli: Land of Giants & Kilimanjaro (3 Days)',
-      'Kenya Bush & Diani Beach Escape (7 Days)',
+      'Exclusive Maasai Mara Luxury Safari | 5 Days',
+      'Amboseli: Land of Giants | 3 Days',
+      'Kenya Bush & Diani Beach Escape | 7 Days',
     ],
-    image: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1200&auto=format&fit=crop',
+    image: journeysImage,
+    imageAlt: 'Maasai Mara safari experience',
     link: '/tours?world=journey',
-    accentColor: '#c8a248',
+    icon: Compass,
   },
   {
     number: '03',
     category: 'WORLDWIDE',
-    title: 'The World is Your Horizon.',
-    tagline: 'Beyond Africa · Curated Global Portfolio',
-    description: 'From Cape Town to Dubai, Rwanda to Australia, we connect you with remarkable destinations around the world through our high-touch private travel concierge.',
+    subtitle: 'Beyond Borders',
+    title: 'The World Is Within Reach.',
+    duration: 'GLOBAL DESTINATIONS',
+    description:
+      'Discover international destinations through a considered collection of holidays, city escapes and tailor-made adventures. From Africa to the Middle East, Europe and beyond, we bring your travel ambitions closer.',
     features: [
-      'South Africa: Cape Town & Kruger Grand Expedition',
-      'Dubai & Arabian Desert Luxury Retreat',
-      'Rwanda: Mountain Gorilla Sanctuary Expedition',
+      'South Africa: Cape Town & Kruger Expedition',
+      'Dubai & Arabian Desert Retreat',
+      'Rwanda: Mountain Gorilla Expedition',
     ],
-    image: cappImg,
+    image: worldwideImage,
+    imageAlt: 'International travel destination',
     link: '/tours?world=worldwide',
-    accentColor: '#c8a248',
+    icon: Globe,
   },
 ];
 
 export default function ThreeWorldsSection() {
   return (
-    <section className="relative bg-white py-24 md:py-32 px-6 overflow-hidden three-worlds">
-      {/* Subtle warm luxury backdrop elements */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[#c8a248]/5 blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] rounded-full bg-neutral-100/60 blur-[160px] pointer-events-none" />
+    <section className="relative bg-white py-20 md:py-28 px-6 overflow-hidden">
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto">
 
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <Reveal>
-            <div className="inline-flex items-center gap-2 bg-neutral-100 border border-neutral-200/80 px-4 py-1.5 rounded-full mb-5">
-              <Sparkles size={12} className="text-[#c8a248]" />
-              <span className="text-[10px] uppercase tracking-[0.35em] font-black text-neutral-800">
-                The VistaVoyage Travel Architecture
-              </span>
+        {/* SECTION INTRODUCTION */}
+        <Reveal>
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 items-end mb-14 md:mb-20">
+
+            <div>
+              <p className="text-[#0B3D2E] text-[10px] uppercase tracking-[0.3em] font-semibold mb-5">
+                THE VISTAVOYAGE COLLECTION
+              </p>
+
+              <h2 className="font-serif text-4xl md:text-5xl lg:text-[3.8rem] text-[#17231D] leading-[1.12]">
+                Travel that moves
+                <span className="block italic text-[#0B3D2E]">
+                  you forward.
+                </span>
+              </h2>
             </div>
-            <h2 className="font-serif text-4xl md:text-6xl text-neutral-900 leading-tight mb-5">
-              Where will your journey <em className="not-italic text-[#c8a248]">take you</em>?
-            </h2>
-            <p className="text-neutral-500 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
-              Choose how you want to travel. Three distinct worlds crafted for every pace, duration, and aspiration.
-            </p>
-          </Reveal>
-        </div>
 
-        {/* 3 Travel Worlds Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
-          {WORLDS.map((world, idx) => (
-            <Reveal key={world.category} delay={idx * 0.12}>
-              <div className="group relative bg-[#faf9f6] rounded-[28px] overflow-hidden border border-neutral-200/80 hover:border-[#c8a248]/40 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-500 flex flex-col h-full">
+            <div className="lg:pb-2">
+              <p className="text-[#515D55] text-sm md:text-base leading-[1.9] max-w-xl">
+                From executive travel and carefully planned escapes to
+                extraordinary safaris and international holidays,
+                VistaVoyage brings together the expertise, connections
+                and attention to detail that make every journey count.
+              </p>
 
-                {/* Image Cover */}
-                <div className="relative h-72 overflow-hidden">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-3 mt-6 text-[#0B3D2E] text-[10px] uppercase tracking-[0.2em] font-semibold border-b border-[#C8A248] pb-2 hover:text-[#A17B31] transition-colors"
+              >
+                Start Planning
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+
+          </div>
+        </Reveal>
+
+        {/* TRAVEL COLLECTIONS */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+
+          {WORLDS.map((world, index) => (
+            <Reveal key={world.category} delay={index * 0.12}>
+
+              <motion.article
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.3 }}
+                className="group h-full flex flex-col bg-white border border-[#E7E4DC] hover:border-[#C8A248]/60 transition-colors duration-300"
+              >
+
+                {/* IMAGE */}
+                <div className="relative h-[270px] md:h-[300px] overflow-hidden">
+
                   <img
                     src={world.image}
-                    alt={world.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+                    alt={world.imageAlt}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
 
-                  {/* World Number & Badge */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/20" />
+
+                  {/* IMAGE LABELS */}
                   <div className="absolute top-5 left-5 right-5 flex items-center justify-between">
-                    <span className="bg-white/95 backdrop-blur-md text-[#b88a24] border border-[#c8a248]/30 text-[10px] font-black uppercase tracking-[0.25em] px-3.5 py-1.5 rounded-full shadow-sm">
-                      {world.number} · {world.category}
+
+                    <span className="text-white text-[10px] font-semibold tracking-[0.22em]">
+                      {world.number} / {world.category}
                     </span>
-                    <span className="text-white text-xs font-mono font-bold bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full border border-white/20">
-                      {world.tagline.split('·')[1]?.trim() || 'Curated'}
+
+                    <span className="text-white text-[9px] uppercase tracking-[0.15em] border border-white/70 px-3 py-2">
+                      {world.duration}
                     </span>
+
                   </div>
 
-                  <div className="absolute bottom-5 left-5 right-5">
-                    <h3 className="font-serif text-white text-2xl leading-tight drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+                  {/* IMAGE HEADING */}
+                  <div className="absolute bottom-6 left-6 right-6">
+
+                    <p className="text-white text-[10px] uppercase tracking-[0.22em] font-semibold mb-3">
+                      {world.subtitle}
+                    </p>
+
+                    <h3 className="font-serif text-white text-2xl md:text-[1.8rem] leading-tight">
                       {world.title}
                     </h3>
+
                   </div>
+
                 </div>
 
-                {/* Card Body (Clean Luxury White / Soft Ivory) */}
-                <div className="p-7 md:p-8 bg-[#faf9f6] flex-1 flex flex-col justify-between space-y-6">
-                  <p className="text-neutral-600 text-sm leading-relaxed">
+                {/* CARD CONTENT */}
+                <div className="flex-1 flex flex-col p-6 md:p-7">
+
+                  <p className="text-[#59645C] text-sm leading-[1.85] mb-7">
                     {world.description}
                   </p>
 
-                  {/* Featured products preview with clear readable dark titles */}
-                  <div className="space-y-2.5 pt-4 border-t border-neutral-200/70">
-                    <span className="text-[10px] uppercase tracking-[0.3em] font-black text-[#b88a24] block mb-2">
-                      Featured Itineraries
-                    </span>
-                    {world.features.map((item, i) => (
-                      <div key={i} className="flex items-center gap-2.5 text-xs">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#c8a248] flex-shrink-0" />
-                        <span className="font-serif text-neutral-900 font-semibold tracking-wide">
-                          {item}
-                        </span>
-                      </div>
-                    ))}
+                  {/* FEATURED ITINERARIES */}
+                  <div className="border-t border-[#EAE8E1] pt-5 mb-7 flex-1">
+
+                    <p className="text-[#0B3D2E] text-[10px] uppercase tracking-[0.2em] font-semibold mb-5">
+                      Selected Experiences
+                    </p>
+
+                    <div className="space-y-4">
+
+                      {world.features.map((item, i) => (
+                        <div
+                          key={i}
+                          className="flex items-start gap-3"
+                        >
+
+                          <span className="text-[#C8A248] text-[10px] font-semibold mt-0.5">
+                            0{i + 1}
+                          </span>
+
+                          <p className="text-[#27352D] text-xs leading-relaxed font-medium">
+                            {item}
+                          </p>
+
+                        </div>
+                      ))}
+
+                    </div>
+
                   </div>
 
-                  {/* Action Link */}
-                  <div className="pt-2">
-                    <Link
-                      to={world.link}
-                      className="inline-flex items-center justify-between w-full bg-neutral-900 hover:bg-[#c8a248] text-white hover:text-neutral-950 px-6 py-4 rounded-xl text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-sm group/btn"
-                    >
-                      <span>Explore {world.category.toLowerCase()}</span>
-                      <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
-                    </Link>
-                  </div>
+                  {/* CARD CTA */}
+                  <Link
+                    to={world.link}
+                    className="flex items-center justify-between border-t border-[#EAE8E1] pt-5 text-[#0B3D2E] group/link"
+                  >
+
+                    <span className="text-[10px] uppercase tracking-[0.18em] font-semibold">
+                      Explore {world.category.toLowerCase()}
+                    </span>
+
+                    <span className="w-9 h-9 flex items-center justify-center border border-[#D9DED8] group-hover/link:bg-[#0B3D2E] group-hover/link:text-white group-hover/link:border-[#0B3D2E] transition-all duration-300">
+                      <ArrowRight size={15} />
+                    </span>
+
+                  </Link>
 
                 </div>
-              </div>
+
+              </motion.article>
+
             </Reveal>
           ))}
+
         </div>
 
-        {/* ── 4TH PILLAR: VISTAVOYAGE BESPOKE CANVAS ── */}
-        <Reveal delay={0.3}>
-          <div className="relative rounded-[28px] overflow-hidden border border-neutral-200/80 shadow-lg">
-            <div className="absolute inset-0">
-              <img
-                src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?q=80&w=2000&auto=format&fit=crop"
-                alt="Bespoke Safari"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-neutral-950/85 backdrop-blur-[2px]" />
-            </div>
+        {/* BESPOKE TRAVEL FEATURE */}
+        <Reveal delay={0.2}>
+          <div className="relative mt-10 md:mt-14 min-h-[340px] md:min-h-[390px] overflow-hidden">
 
-            <div className="relative z-10 px-8 py-14 md:py-16 md:px-16 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 text-center lg:text-left">
+            <img
+              src={bespokeImage}
+              alt="Lamu and the Kenyan coast"
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+
+            <div className="absolute inset-0 bg-black/55" />
+
+            <div className="relative z-10 min-h-[340px] md:min-h-[390px] flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 p-8 md:p-12 lg:p-16">
+
               <div className="max-w-2xl">
-                <span className="text-[#c8a248] text-[10px] uppercase tracking-[0.45em] font-black block mb-3">
-                  VistaVoyage Bespoke
-                </span>
-                <h3 className="font-serif text-3xl md:text-5xl text-white leading-tight mb-4">
-                  Can't find the journey you're imagining?
-                </h3>
-                <p className="text-white/70 text-sm md:text-base leading-relaxed">
-                  Tell us where you want to go, how you want to travel, and what you want to experience. Our private travel atelier will design the journey entirely around you.
+
+                <p className="text-white text-[10px] uppercase tracking-[0.3em] font-semibold mb-5">
+                  PERSONALISED TRAVEL PLANNING
                 </p>
+
+                {/* VIVID RED BESPOKE HEADING */}
+                <h3 className="font-serif text-3xl md:text-5xl leading-tight mb-5">
+                  <span className="block !text-[#FF0000]">
+                    Some journeys deserve
+                  </span>
+                  <span className="block italic !text-[#FF0000]">
+                    a different approach.
+                  </span>
+                </h3>
+
+                <p className="text-white text-sm md:text-base leading-[1.9] max-w-xl">
+                  Have a destination in mind or a particular experience
+                  you would like to create? Let us bring your ideas
+                  together into a journey planned around your
+                  preferences, priorities and travel style.
+                </p>
+
               </div>
 
-              <div className="flex-shrink-0 flex justify-center lg:justify-end">
+              <div className="flex-shrink-0">
+
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-3 bg-[#c8a248] text-neutral-950 font-bold px-8 py-4 rounded-full text-xs uppercase tracking-[0.25em] hover:bg-white hover:text-black transition-all duration-300 shadow-xl group"
+                  className="inline-flex items-center gap-4 bg-white hover:bg-[#C8A248] text-[#0B3D2E] px-7 py-4 text-[10px] uppercase tracking-[0.2em] font-semibold transition-all duration-300 group"
                 >
-                  <span>Design My Journey</span>
-                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  Discuss Your Plans
+
+                  <ArrowRight
+                    size={15}
+                    className="group-hover:translate-x-1 transition-transform"
+                  />
                 </Link>
+
               </div>
+
             </div>
+
           </div>
         </Reveal>
 

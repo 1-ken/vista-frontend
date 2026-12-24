@@ -5,7 +5,7 @@ import {
   MessageSquare, Briefcase, GraduationCap, FileText,
   FileSpreadsheet, HelpCircle, Headset, Handshake,
   Share2, Settings, FileCheck, Users, FolderOpen,
-  Mail, Bell, Map, BarChart3, Shield, UserCog, Building2, Image
+  Mail, Bell, Map, BarChart3, Shield, UserCog, Building2, Image, Layers
 } from 'lucide-react';
 
 const ALL_ITEMS = [
@@ -15,6 +15,7 @@ const ALL_ITEMS = [
   { id: 'customers',     icon: Users,           label: 'Customers'     },
   { id: 'packages',      icon: Package,         label: 'Packages'      },
   { id: 'gallery',       icon: Image,           label: 'Media Gallery' },
+  { id: 'hero',          icon: Layers,          label: 'Hero Section'  },
   { id: 'properties',    icon: Building2,       label: 'Properties'    },
   { id: 'import',        icon: FileSpreadsheet, label: 'Import'        },
   { id: 'calender',      icon: Calendar,        label: 'Calendar'      },

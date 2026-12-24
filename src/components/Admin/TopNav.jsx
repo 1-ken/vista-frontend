@@ -5,7 +5,7 @@ import {
   LayoutDashboard, ShoppingBag, Package,
   MessageSquare, FileText, Settings, GraduationCap,
   Briefcase, Calendar, FileCheck, Users, Mail,
-  BarChart3, Shield, FolderOpen, Building2, Image
+  BarChart3, Shield, FolderOpen, Building2, Image, Layers
 } from 'lucide-react';
 import Logo from '../Logo';
 
@@ -16,6 +16,7 @@ const NAV_ITEMS = [
   { id: 'customers',    label: 'Customers',     icon: Users },
   { id: 'packages',     label: 'Packages',      icon: Package },
   { id: 'gallery',      label: 'Media Gallery', icon: Image },
+  { id: 'hero',         label: 'Hero Section',  icon: Layers },
   { id: 'calender',     label: 'Calendar',      icon: Calendar },
   { id: 'messages',     label: 'Messages',      icon: MessageSquare },
   { id: 'email',        label: 'Email',         icon: Mail },
@@ -35,6 +36,7 @@ const ALL_TABS = [
   { id: 'customers',     label: 'Customers' },
   { id: 'packages',      label: 'Packages' },
   { id: 'gallery',       label: 'Media Gallery' },
+  { id: 'hero',          label: 'Hero Section'  },
   { id: 'calender',      label: 'Calendar' },
   { id: 'messages',      label: 'Messages' },
   { id: 'email',         label: 'Email Center' },

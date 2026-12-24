@@ -161,7 +161,7 @@ const ContactPage = () => {
                       </div>
 
                       <p className="text-gray-900 font-bold text-lg">
-                        info@vistavoyagetravel.group
+                        travel@vistavoyagetravel.group
                       </p>
                     </div>
                   </div>

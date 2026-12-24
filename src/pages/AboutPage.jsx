@@ -1,370 +1,780 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
 import { motion } from "framer-motion";
-import { useSEO, ORGANIZATION_SCHEMA, buildBreadcrumbSchema } from "../utils/seo";
 
 import {
+  useSEO,
+  ORGANIZATION_SCHEMA,
+  buildBreadcrumbSchema,
+} from "../utils/seo";
+
+import {
+  ArrowUpRight,
   ArrowRight,
-  Check,
+  Plane,
   Compass,
-  Shield,
-  Sparkles,
   Globe2,
+  BriefcaseBusiness,
+  Hotel,
+  ShieldCheck,
+  Users,
+  Leaf,
   HeartHandshake,
-  Crown,
+  Lightbulb,
+  Award,
+  GraduationCap,
+  Target,
+  Eye,
+  Sparkles,
+  TreePine,
+  BookOpen,
+  Heart,
 } from "lucide-react";
 
-const AboutPage = () => {
-  useSEO(
-    'About VistaVoyage | Luxury African Safari Specialists',
-    'Learn about VistaVoyage Travel Group — Kenya-based luxury safari specialists crafting bespoke African journeys, private safaris and executive travel across East Africa and beyond.',
-    '/about',
-    undefined,
-    [ORGANIZATION_SCHEMA, buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])]
-  );
-  const values = [
-    {
-      title: "Curated Excellence",
-      desc: "Every journey is intentionally designed with detail, elegance, and emotional depth.",
-      icon: <Sparkles size={20} />,
-    },
-    {
-      title: "Luxury With Purpose",
-      desc: "We blend refined travel with sustainability and authentic cultural connection.",
-      icon: <HeartHandshake size={20} />,
-    },
-    {
-      title: "Global Expertise",
-      desc: "International standards delivered with local African mastery and insight.",
-      icon: <Globe2 size={20} />,
-    },
-    {
-      title: "White-Glove Service",
-      desc: "Highly personalized planning with seamless concierge-level execution.",
-      icon: <Crown size={20} />,
-    },
-  ];
+// ================= ASSETS =================
+import kenyaVideo from "../assets/kenya.MOV";
 
-  const highlights = [
-    "Ultra-tailored luxury safaris and executive travel.",
-    "Private concierge support before, during, and after travel.",
-    "Elegant experiences designed with authenticity and comfort.",
-    "Trusted partnerships with premium lodges and global suppliers.",
-  ];
+const GREEN = "#0B3D2E";
+const GOLD = "#C8A248";
+
+// ================= TRAVEL SERVICES =================
+const services = [
+  {
+    no: "01",
+    icon: BriefcaseBusiness,
+    title: "Corporate Travel",
+    desc: "Strategic travel management, executive itineraries, MICE arrangements and tailored business travel solutions.",
+  },
+  {
+    no: "02",
+    icon: Plane,
+    title: "Air Ticketing",
+    desc: "International and domestic flight reservations, travel coordination and dedicated booking assistance.",
+  },
+  {
+    no: "03",
+    icon: Compass,
+    title: "African Safaris",
+    desc: "Exceptional wildlife encounters, bespoke safari itineraries and immersive African destination experiences.",
+  },
+  {
+    no: "04",
+    icon: Globe2,
+    title: "Destination Management",
+    desc: "Inbound and outbound travel, destination experiences, leisure holidays and specialised tours.",
+  },
+  {
+    no: "05",
+    icon: Hotel,
+    title: "Accommodation",
+    desc: "Hotel reservations and carefully coordinated accommodation arrangements.",
+  },
+  {
+    no: "06",
+    icon: ShieldCheck,
+    title: "Visa Assistance",
+    desc: "Guidance on visa application processes, travel documentation and essential travel requirements.",
+  },
+  {
+    no: "07",
+    icon: Users,
+    title: "Group & Family Travel",
+    desc: "Thoughtfully planned holidays and group experiences for families, organisations and special-interest groups.",
+  },
+  {
+    no: "08",
+    icon: HeartHandshake,
+    title: "Travel Assistance",
+    desc: "Personalised travel support, transfers, travel insurance and assistance throughout your journey.",
+  },
+];
+
+// ================= CORE VALUES =================
+const values = [
+  ["Professionalism", "Maintaining high professional standards in everything we do."],
+  ["Customer-Centricity", "Placing our clients' needs and satisfaction at the centre of our work."],
+  ["Teamwork", "Building meaningful collaborations for shared success."],
+  ["Creativity", "Finding imaginative solutions and creating memorable experiences."],
+  ["Quality", "Delivering exceptional service and enriching travel experiences."],
+  ["Sustainability", "Promoting responsible tourism and environmental stewardship."],
+  ["Continuous Learning", "Developing our expertise and embracing new knowledge."],
+  ["Cultural Sensitivity", "Respecting cultural diversity and promoting understanding."],
+  ["Innovation", "Using technology and fresh ideas to improve travel experiences."],
+  ["Authenticity", "Encouraging meaningful connections with cultures and communities."],
+];
+
+const AboutPage = () => {
+  // ================= SEO =================
+  useSEO(
+    "About VistaVoyage Travel Group | Travel Management & African Safaris",
+    "Discover VistaVoyage Travel Group, established in 2020. Explore our travel management services, corporate travel solutions, African safaris, mission, vision and commitment to responsible tourism.",
+    "/about",
+    undefined,
+    [
+      ORGANIZATION_SCHEMA,
+      buildBreadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "About", path: "/about" },
+      ]),
+    ]
+  );
 
   return (
-    <div className="bg-[#f8f6f2] text-[#111] overflow-hidden">
+    <div className="bg-white text-black overflow-hidden">
       <Navbar />
 
-      {/* HERO */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* IMAGE */}
-        <motion.div
-          initial={{ scale: 1.1 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 2 }}
-          className="absolute inset-0"
-        >
-          <img
-            src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?q=80&w=2070&auto=format&fit=crop"
-            alt="Luxury Safari"
-            className="w-full h-full object-cover"
-          />
+      {/* =================================================
+          01. EDITORIAL HERO
+      ================================================= */}
 
-          <div className="absolute inset-0 bg-black/60" />
+      <section className="relative bg-white pt-28 pb-16 md:pt-36 md:pb-24">
+        <div className="max-w-7xl mx-auto px-6 lg:px-14">
+          <div className="grid lg:grid-cols-12 gap-10 items-end mb-14">
+            <div className="lg:col-span-8">
+              <Reveal>
+                <div className="flex items-center gap-4 mb-8">
+                  <span className="w-12 h-px bg-[#C8A248]" />
 
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/80" />
-        </motion.div>
+                  <p className="text-[#0B3D2E] uppercase tracking-[0.35em] text-[10px] font-bold">
+                    The Story Behind The Journey
+                  </p>
+                </div>
 
-        {/* GOLD BLUR */}
-        <div className="absolute top-[-200px] right-[-120px] w-[500px] h-[500px] bg-[#d4af37]/20 blur-[140px] rounded-full" />
-
-        {/* CONTENT */}
-        <div className="relative z-10 max-w-6xl px-6 text-center">
-          <Reveal>
-            <div className="flex items-center justify-center gap-4 mb-8">
-              <div className="w-14 h-[1px] bg-[#d4af37]" />
-
-              <span className="uppercase tracking-[0.45em] text-[#d4af37] text-[11px] font-semibold">
-                Redefining African Luxury Travel
-              </span>
-
-              <div className="w-14 h-[1px] bg-[#d4af37]" />
+                <h1 className="font-serif text-5xl sm:text-6xl md:text-8xl leading-[1.02] tracking-tight">
+                  A World of
+                  <br />
+                  <span className="italic text-[#0B3D2E]">
+                    Possibilities.
+                  </span>
+                </h1>
+              </Reveal>
             </div>
 
-            <h1 className="text-white text-6xl md:text-[8rem] leading-[0.9] tracking-[-0.08em] font-light">
-              Beyond
-              <br />
+            <div className="lg:col-span-4">
+              <Reveal delay={0.2}>
+                <p className="text-black/60 leading-relaxed text-sm md:text-base mb-7">
+                  We believe travel is more than moving between
+                  destinations. It is about discovering possibilities,
+                  building connections and creating experiences
+                  that stay with you.
+                </p>
 
-              <span className="italic text-[#d4af37]">
-                The Journey
-              </span>
-            </h1>
+                <div className="flex items-center gap-3">
+                  <span className="text-[#0B3D2E] text-[10px] font-bold uppercase tracking-[0.2em]">
+                    Established 2020
+                  </span>
 
-            <p className="max-w-2xl mx-auto mt-10 text-white/70 text-lg leading-relaxed font-light">
-              VistaVoyage crafts transformative luxury experiences across Africa
-              — where bespoke adventure, executive travel, and timeless elegance
-              meet in perfect harmony.
-            </p>
+                  <span className="w-8 h-px bg-[#C8A248]" />
 
-            <div className="flex flex-col sm:flex-row gap-5 justify-center mt-14">
-              <Link
-                to="/tours"
-                className="bg-[#d4af37] hover:bg-[#e5c04b] text-[#07110d] px-10 py-5 rounded-full uppercase tracking-[0.25em] text-[11px] font-semibold transition-all duration-500 shadow-2xl"
-              >
-                Explore Journeys
-              </Link>
+                  <span className="text-black/40 text-[10px] uppercase tracking-[0.2em]">
+                    Kenya, Africa
+                  </span>
+                </div>
+              </Reveal>
+            </div>
+          </div>
 
-              <Link
-                to="/contact"
-                className="border border-white/20 hover:border-[#d4af37] hover:text-[#d4af37] text-white px-10 py-5 rounded-full uppercase tracking-[0.25em] text-[11px] font-semibold transition-all duration-500 backdrop-blur-xl"
-              >
-                Contact Us
-              </Link>
+          <Reveal delay={0.15}>
+            <div className="relative h-[380px] md:h-[580px] overflow-hidden">
+
+              {/* Kenya video replaces the original image */}
+              <video
+                src={kenyaVideo}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                className="absolute inset-0 w-full h-full object-cover"
+                aria-label="Kenya destination video"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+
+              <div className="absolute bottom-8 left-7 md:bottom-12 md:left-12 max-w-xl">
+                <p className="text-[#C8A248] uppercase tracking-[0.35em] text-[9px] md:text-[10px] font-bold mb-4">
+                  Our Identity
+                </p>
+
+                <p className="text-white font-serif text-3xl md:text-5xl leading-tight">
+                  Navigating Dreams,
+                  <br />
+                  <span className="italic text-[#C8A248]">
+                    Endless Vistas.
+                  </span>
+                </p>
+              </div>
+
+              <div className="absolute top-7 right-7 md:top-12 md:right-12 border border-white/40 px-5 py-3">
+                <p className="text-white uppercase tracking-[0.3em] text-[9px]">
+                  VistaVoyage Travel Group
+                </p>
+              </div>
             </div>
           </Reveal>
         </div>
-
-        {/* SCROLL */}
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
-          <span className="uppercase tracking-[0.35em] text-[10px] text-white/40">
-            Scroll
-          </span>
-
-          <div className="w-[1px] h-14 bg-gradient-to-b from-[#d4af37] to-transparent" />
-        </div>
       </section>
 
-      {/* ABOUT SECTION */}
-      <section className="py-32 relative">
+      {/* =================================================
+          02. COMPANY STORY
+      ================================================= */}
+
+      <section className="py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-14">
-          <div className="grid lg:grid-cols-2 gap-24 items-center">
-            {/* IMAGES */}
+          <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
             <Reveal>
               <div className="relative">
-                <div className="grid grid-cols-2 gap-5">
-                  <img
-                    src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2060&auto=format&fit=crop"
-                    alt="African savannah landscape — VistaVoyage luxury safari"
-                    className="rounded-[2rem] h-[500px] object-cover"
-                  />
+                <img
+                  src="https://images.unsplash.com/photo-1472396961693-142e6e269027?q=80&w=1200"
+                  alt="Wildlife in an African landscape"
+                  className="w-full h-[420px] md:h-[600px] object-cover"
+                />
 
-                  <div className="space-y-5 pt-16">
-                    <img
-                      src="https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=2068&auto=format&fit=crop"
-                      alt="Wildlife game drive in Kenya — VistaVoyage safari experience"
-                      className="rounded-[2rem] h-[220px] w-full object-cover"
-                    />
+                <div className="absolute -bottom-8 right-0 md:-right-8 bg-[#0B3D2E] text-white p-7 md:p-9 max-w-[220px]">
+                  <p className="font-serif text-5xl text-[#C8A248]">
+                    2020
+                  </p>
 
-                    <div className="bg-[#07110d] text-white rounded-[2rem] p-8">
-                      <p className="text-[#d4af37] text-5xl font-light">
-                        10+
-                      </p>
-
-                      <p className="uppercase tracking-[0.25em] text-[10px] mt-3 text-white/60">
-                        Years Curating Luxury Experiences
-                      </p>
-                    </div>
-                  </div>
+                  <p className="text-[9px] uppercase tracking-[0.25em] text-white/70 mt-3">
+                    The Beginning of Our Journey
+                  </p>
                 </div>
 
-                <div className="absolute -bottom-10 -left-10 w-40 h-40 border border-[#d4af37]/20 rounded-full hidden lg:block" />
+                <div className="absolute -top-5 -left-5 w-24 h-24 border-t border-l border-[#C8A248]" />
               </div>
             </Reveal>
 
-            {/* TEXT */}
-            <Reveal delay={0.2}>
-              <div>
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="w-12 h-[1px] bg-[#d4af37]" />
+            <div className="pt-6 lg:pt-0">
+              <Reveal delay={0.15}>
+                <p className="text-[#0B3D2E] text-[10px] uppercase tracking-[0.35em] font-bold mb-7">
+                  Who We Are
+                </p>
 
-                  <span className="uppercase tracking-[0.4em] text-[#d4af37] text-[11px] font-semibold">
-                    About VistaVoyage
+                <h2 className="font-serif text-4xl md:text-6xl leading-tight mb-9">
+                  More Than
+                  <br />
+                  <span className="italic text-[#0B3D2E]">
+                    A Travel Company.
                   </span>
-                </div>
-
-                <h2 className="text-5xl md:text-6xl leading-[1] tracking-[-0.06em] mb-10">
-                  Crafted with
-                  <br />
-
-                  precision.
-                  <br />
-
-                  Designed for
-                  <br />
-
-                  wonder.
                 </h2>
 
-                <div className="space-y-6 text-[#555] leading-relaxed text-[15px]">
+                <div className="space-y-6 text-black/65 text-sm md:text-base leading-relaxed">
                   <p>
-                    VistaVoyage is a Kenya-based luxury travel company creating
-                    elevated safari experiences, executive travel solutions,
-                    and immersive African adventures for discerning travelers.
+                    Established in 2020, VistaVoyage Travel Group
+                    is a premier Kenya-based travel management
+                    company committed to creating exceptional
+                    travel experiences through professional
+                    expertise, personalised service and
+                    meticulous planning.
                   </p>
 
                   <p>
-                    We combine modern sophistication with authentic destination
-                    storytelling — delivering journeys that feel seamless,
-                    personal, and unforgettable from beginning to end.
+                    With a well-defined organisational structure
+                    and a passionate team of Travel and Destination
+                    Management Consultants, we provide comprehensive
+                    solutions for individuals, families, groups,
+                    corporate entities and business partners.
+                  </p>
+
+                  <p>
+                    Our expertise spans corporate travel management,
+                    international air ticketing, African safaris,
+                    destination management, hotel reservations,
+                    visa assistance and tailored holiday experiences.
+                  </p>
+
+                  <p>
+                    As an IATA Accredited Agent, we are committed
+                    to professional travel standards and delivering
+                    seamless arrangements across inbound and
+                    outbound travel.
                   </p>
                 </div>
 
-                <div className="mt-10 space-y-5">
-                  {highlights.map((item, i) => (
-                    <div key={i} className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-full bg-[#d4af37]/10 text-[#d4af37] flex items-center justify-center flex-shrink-0">
-                        <Check size={16} />
-                      </div>
+                <div className="mt-10 flex items-center gap-4">
+                  <span className="w-12 h-px bg-[#C8A248]" />
 
-                      <p className="text-[#444] leading-relaxed">
-                        {item}
+                  <p className="text-[#0B3D2E] font-serif italic text-xl">
+                    Travel with purpose.
+                  </p>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================
+          03. MISSION & VISION
+      ================================================= */}
+
+      <section className="bg-[#0B3D2E] text-white py-24 md:py-32">
+        <div className="max-w-7xl mx-auto px-6 lg:px-14">
+          <Reveal>
+            <div className="mb-16">
+              <p className="text-[#C8A248] text-[10px] uppercase tracking-[0.35em] font-bold mb-6">
+                Our Foundation
+              </p>
+
+              <h2 className="font-serif text-4xl md:text-6xl max-w-3xl">
+                Guided by Purpose.
+                <br />
+                <span className="italic text-[#C8A248]">
+                  Driven by Possibility.
+                </span>
+              </h2>
+            </div>
+          </Reveal>
+
+          <div className="grid md:grid-cols-2 border-t border-white/20">
+            <Reveal>
+              <div className="py-12 md:pr-16 md:border-r border-white/20">
+                <Target size={35} className="text-[#C8A248] mb-9" />
+
+                <p className="uppercase text-[10px] tracking-[0.3em] text-[#C8A248] mb-5">
+                  01 / Our Mission
+                </p>
+
+                <h3 className="font-serif text-3xl md:text-4xl mb-7">
+                  Why We Exist
+                </h3>
+
+                <p className="text-white/70 text-base leading-relaxed">
+                  To curate transformative travel experiences
+                  to explore the world while meeting clients'
+                  needs, through meticulously planned journeys,
+                  exceptional service, and a commitment to
+                  sustainability, with the aim of creating
+                  lasting memories for every traveller.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.2}>
+              <div className="py-12 md:pl-16">
+                <Eye size={35} className="text-[#C8A248] mb-9" />
+
+                <p className="uppercase text-[10px] tracking-[0.3em] text-[#C8A248] mb-5">
+                  02 / Our Vision
+                </p>
+
+                <h3 className="font-serif text-3xl md:text-4xl mb-7">
+                  Where We Aspire To Be
+                </h3>
+
+                <p className="text-white/70 text-base leading-relaxed">
+                  To be the most preferred Travel Group in
+                  Africa through professional sustainable
+                  practices.
+                </p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================
+          04. OUR EXPERTISE
+      ================================================= */}
+
+      <section className="py-24 md:py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-14">
+          <Reveal>
+            <div className="grid md:grid-cols-2 gap-10 items-end mb-16">
+              <div>
+                <p className="text-[#0B3D2E] text-[10px] uppercase tracking-[0.35em] font-bold mb-6">
+                  Our Travel Solutions
+                </p>
+
+                <h2 className="font-serif text-4xl md:text-6xl leading-tight">
+                  Expertise Across
+                  <br />
+                  <span className="italic text-[#0B3D2E]">
+                    Every Journey.
+                  </span>
+                </h2>
+              </div>
+
+              <p className="text-black/60 text-sm md:text-base leading-relaxed max-w-lg">
+                From the boardroom to the African wilderness,
+                we bring together the services, expertise and
+                partnerships required to make travel seamless.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="border-t border-black/15">
+            {services.map((service, i) => {
+              const Icon = service.icon;
+
+              return (
+                <Reveal key={service.no} delay={i * 0.04}>
+                  <motion.div
+                    whileHover={{ backgroundColor: "#F8F8F5" }}
+                    className="group grid grid-cols-12 gap-3 md:gap-8 items-center py-8 md:py-10 border-b border-black/10 transition-colors duration-300"
+                  >
+                    <div className="col-span-2 md:col-span-1">
+                      <span className="text-[#C8A248] text-sm font-semibold">
+                        {service.no}
+                      </span>
+                    </div>
+
+                    <div className="col-span-2 md:col-span-1">
+                      <Icon className="w-6 h-6 text-[#0B3D2E]" />
+                    </div>
+
+                    <div className="col-span-8 md:col-span-4">
+                      <h3 className="font-serif text-lg md:text-2xl group-hover:text-[#0B3D2E] transition-colors">
+                        {service.title}
+                      </h3>
+                    </div>
+
+                    <div className="hidden md:block md:col-span-5">
+                      <p className="text-black/55 text-sm leading-relaxed">
+                        {service.desc}
                       </p>
                     </div>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
+
+                    <div className="hidden md:flex md:col-span-1 justify-end">
+                      <ArrowUpRight className="w-5 h-5 text-[#C8A248] group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    </div>
+
+                    <div className="col-span-10 col-start-3 md:hidden">
+                      <p className="text-black/55 text-xs leading-relaxed">
+                        {service.desc}
+                      </p>
+                    </div>
+                  </motion.div>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* MISSION */}
-      <section className="py-32 bg-[#07110d] relative overflow-hidden">
-        <div className="absolute top-[-200px] left-[-100px] w-[450px] h-[450px] bg-[#d4af37]/10 blur-[140px] rounded-full" />
+      {/* =================================================
+          05. DESTINATION STORYTELLING
+      ================================================= */}
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-14 relative z-10">
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* MISSION */}
-            <Reveal>
-              <div className="bg-white/5 border border-white/10 rounded-[2.5rem] p-12 backdrop-blur-xl h-full">
-                <div className="w-16 h-16 rounded-2xl bg-[#d4af37]/10 text-[#d4af37] flex items-center justify-center mb-8">
-                  <Compass size={26} />
-                </div>
-
-                <h3 className="text-white text-4xl font-light mb-6">
-                  Our Mission
-                </h3>
-
-                <p className="text-white/65 leading-relaxed text-[15px]">
-                  To create meaningful luxury journeys that inspire connection,
-                  celebrate Africa’s beauty, and redefine travel through
-                  elegance, precision, and purpose.
-                </p>
-              </div>
-            </Reveal>
-
-            {/* VISION */}
-            <Reveal delay={0.2}>
-              <div className="bg-[#d4af37] rounded-[2.5rem] p-12 h-full text-[#07110d]">
-                <div className="w-16 h-16 rounded-2xl bg-black/10 flex items-center justify-center mb-8">
-                  <Shield size={26} />
-                </div>
-
-                <h3 className="text-4xl font-light mb-6">
-                  Our Vision
-                </h3>
-
-                <p className="leading-relaxed text-[15px]">
-                  To become Africa’s most iconic luxury travel brand —
-                  recognized globally for unforgettable experiences,
-                  exceptional service, and transformative impact.
-                </p>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* VALUES */}
-      <section className="py-32 bg-white">
+      <section className="relative bg-[#F7F6F2] py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-14">
-          <div className="text-center mb-20">
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <div className="w-12 h-[1px] bg-[#d4af37]" />
+          <Reveal>
+            <div className="grid lg:grid-cols-12 gap-12 items-center">
+              <div className="lg:col-span-5">
+                <p className="text-[#0B3D2E] text-[10px] uppercase tracking-[0.35em] font-bold mb-7">
+                  Our World
+                </p>
 
-              <span className="uppercase tracking-[0.35em] text-[#d4af37] text-[11px] font-semibold">
-                Our Philosophy
-              </span>
+                <h2 className="font-serif text-4xl md:text-6xl leading-tight">
+                  Discover More.
+                  <br />
+                  <span className="italic text-[#0B3D2E]">
+                    Experience Deeper.
+                  </span>
+                </h2>
 
-              <div className="w-12 h-[1px] bg-[#d4af37]" />
-            </div>
+                <p className="text-black/60 leading-relaxed text-sm md:text-base mt-7">
+                  Africa offers an extraordinary world of
+                  landscapes, wildlife, cultures and experiences.
+                  Through our destination expertise, we help
+                  travellers discover its beauty and connect
+                  with the places they visit.
+                </p>
 
-            <h2 className="text-5xl md:text-6xl tracking-[-0.05em]">
-              Core Values
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {values.map((value, i) => (
-              <Reveal key={i} delay={i * 0.1}>
-                <motion.div
-                  whileHover={{ y: -8 }}
-                  transition={{ duration: 0.4 }}
-                  className="bg-[#faf8f4] border border-black/5 rounded-[2rem] p-8 hover:shadow-2xl hover:border-[#d4af37]/20 transition-all duration-500"
+                <Link
+                  to="/tours"
+                  className="inline-flex items-center gap-4 mt-9 text-[#0B3D2E] uppercase tracking-[0.2em] text-[10px] font-bold group"
                 >
-                  <div className="w-14 h-14 rounded-2xl bg-[#d4af37]/10 text-[#d4af37] flex items-center justify-center mb-6">
-                    {value.icon}
-                  </div>
+                  Explore Our Experiences
+                  <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
+                </Link>
+              </div>
 
-                  <h4 className="text-2xl mb-4">
-                    {value.title}
-                  </h4>
+              <div className="lg:col-span-7 grid grid-cols-2 gap-4">
+                <div className="space-y-4">
+                  <img
+                    src="https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=1000"
+                    alt="African safari"
+                    className="w-full h-[250px] md:h-[340px] object-cover"
+                  />
 
-                  <p className="text-[#666] text-[15px] leading-relaxed">
-                    {value.desc}
+                  <p className="text-[#0B3D2E] text-[9px] uppercase tracking-[0.3em]">
+                    Wildlife & Wilderness
                   </p>
-                </motion.div>
+                </div>
+
+                <div className="space-y-4 pt-12">
+                  <img
+                    src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?q=80&w=1000"
+                    alt="Beautiful travel destination"
+                    className="w-full h-[250px] md:h-[340px] object-cover"
+                  />
+
+                  <p className="text-[#0B3D2E] text-[9px] uppercase tracking-[0.3em]">
+                    Global Experiences
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* =================================================
+          06. CORE VALUES
+      ================================================= */}
+
+      <section className="py-24 md:py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-14">
+          <Reveal>
+            <div className="max-w-3xl mb-16">
+              <p className="text-[#0B3D2E] text-[10px] uppercase tracking-[0.35em] font-bold mb-6">
+                What Defines Us
+              </p>
+
+              <h2 className="font-serif text-4xl md:text-6xl leading-tight">
+                Our Values.
+                <br />
+                <span className="italic text-[#0B3D2E]">
+                  Our Commitment.
+                </span>
+              </h2>
+
+              <p className="text-black/55 mt-6 leading-relaxed text-sm">
+                Ten guiding principles that shape our culture,
+                influence our decisions and define the way
+                we serve our clients.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-x-8">
+            {values.map(([title, desc], i) => (
+              <Reveal key={title} delay={i * 0.04}>
+                <div className="py-8 border-t border-[#C8A248]">
+                  <span className="text-[#C8A248] text-xs font-bold">
+                    {(i + 1).toString().padStart(2, "0")}
+                  </span>
+
+                  <h3 className="font-serif text-xl mt-6 mb-4">
+                    {title}
+                  </h3>
+
+                  <p className="text-black/55 text-sm leading-relaxed">
+                    {desc}
+                  </p>
+                </div>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* IMPACT SECTION */}
-      <section className="py-32 bg-[#f8f6f2] relative overflow-hidden">
-        <div className="absolute right-0 top-0 w-[400px] h-[400px] bg-[#d4af37]/10 blur-[140px] rounded-full" />
+      {/* =================================================
+          07. CONNECT 2 IMPACT
+      ================================================= */}
 
-        <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
-          <Reveal>
-            <div className="inline-flex items-center gap-3 border border-black/10 rounded-full px-6 py-3 bg-white mb-8">
-              <HeartHandshake
-                size={15}
-                className="text-[#d4af37]"
-              />
+      <section className="bg-[#0B3D2E] text-white">
+        <div className="grid lg:grid-cols-2">
+          <div className="relative min-h-[400px] lg:min-h-[650px]">
+            <img
+              src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1400"
+              alt="Natural forest landscape"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
 
-              <span className="uppercase tracking-[0.3em] text-[10px] font-semibold text-[#666]">
-                Kovu Afrika Foundation
-              </span>
+            <div className="absolute inset-0 bg-[#0B3D2E]/30" />
+
+            <div className="absolute bottom-10 left-8 md:left-14">
+              <p className="text-[#C8A248] uppercase tracking-[0.3em] text-[10px] font-bold">
+                Travel Responsibly
+              </p>
+
+              <h3 className="font-serif text-4xl md:text-5xl mt-4">
+                A Better World
+                <br />
+                Through Travel.
+              </h3>
             </div>
+          </div>
 
-            <h2 className="text-5xl md:text-7xl tracking-[-0.06em] leading-[1] mb-8">
-              Luxury travel
+          <div className="py-20 px-7 md:px-14 lg:px-20 flex flex-col justify-center">
+            <Reveal>
+              <p className="text-[#C8A248] text-[10px] uppercase tracking-[0.35em] font-bold mb-7">
+                Our Social Responsibility
+              </p>
+
+              <h2 className="font-serif text-4xl md:text-6xl leading-tight mb-7">
+                Connect 2
+                <br />
+                <span className="italic text-[#C8A248]">
+                  Impact.
+                </span>
+              </h2>
+
+              <p className="text-white/70 text-sm leading-relaxed mb-10">
+                We believe that meaningful travel should
+                contribute to a better world. Through Connect 2
+                Impact, VistaVoyage champions environmental
+                sustainability, community development and
+                youth empowerment.
+              </p>
+
+              <div className="space-y-7">
+                {[
+                  {
+                    icon: TreePine,
+                    title: "EcoScenic Vistas",
+                    desc: "Environmental conservation, tree planting and responsible tourism.",
+                  },
+                  {
+                    icon: HeartHandshake,
+                    title: "Konnect Community",
+                    desc: "Community development, social inclusion and local empowerment.",
+                  },
+                  {
+                    icon: GraduationCap,
+                    title: "Youth Empowerment",
+                    desc: "Education, mentorship and opportunities for future generations.",
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <div key={item.title} className="flex gap-5">
+                      <Icon className="w-7 h-7 text-[#C8A248] flex-shrink-0" />
+
+                      <div>
+                        <h3 className="font-serif text-xl mb-2">
+                          {item.title}
+                        </h3>
+
+                        <p className="text-white/60 text-xs leading-relaxed">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <Link
+                to="/csr"
+                className="inline-flex items-center gap-4 mt-12 text-[#C8A248] uppercase tracking-[0.2em] text-[10px] font-bold group"
+              >
+                Discover Our Impact
+                <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
+              </Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================
+          08. PARTNERSHIPS
+      ================================================= */}
+
+      <section className="py-24 md:py-28 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-14">
+          <Reveal>
+            <div className="max-w-3xl">
+              <p className="text-[#0B3D2E] text-[10px] uppercase tracking-[0.35em] font-bold mb-6">
+                Built on Collaboration
+              </p>
+
+              <h2 className="font-serif text-4xl md:text-6xl">
+                Stronger
+                <span className="italic text-[#0B3D2E]">
+                  {" "}Together.
+                </span>
+              </h2>
+
+              <p className="text-black/60 text-sm md:text-base leading-relaxed mt-7">
+                We recognise that exceptional travel experiences
+                are built through strong industry relationships.
+                We collaborate with airlines, hospitality providers,
+                tourism organisations, technology providers and
+                destination partners to deliver comprehensive
+                travel solutions.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="mt-14 border-t border-black/10 grid grid-cols-2 md:grid-cols-4">
+            {[
+              "Airline Partners",
+              "Hospitality Providers",
+              "Tourism Organisations",
+              "Travel Technology",
+            ].map((item, i) => (
+              <Reveal key={item} delay={i * 0.1}>
+                <div className="py-9 px-5 border-b md:border-b-0 md:border-r border-black/10 last:border-r-0">
+                  <span className="text-[#C8A248] text-xs font-bold">
+                    0{i + 1}
+                  </span>
+
+                  <h3 className="font-serif text-lg md:text-xl mt-5">
+                    {item}
+                  </h3>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =================================================
+          09. FINAL CALL TO ACTION
+      ================================================= */}
+
+      <section className="relative bg-[#0B3D2E] py-28 md:py-40 px-6 overflow-hidden">
+        <div className="absolute top-[-200px] right-[-100px] w-[500px] h-[500px] bg-[#C8A248]/10 blur-[150px] rounded-full" />
+
+        <div className="max-w-5xl mx-auto relative z-10 text-center">
+          <Reveal>
+            <p className="text-[#C8A248] uppercase tracking-[0.4em] text-[10px] font-bold mb-8">
+              Your Journey Starts Here
+            </p>
+
+            <h2 className="font-serif text-5xl md:text-7xl text-white leading-tight">
+              The World Is
               <br />
-
-              with
-              <span className="italic text-[#d4af37] font-light">
-                {" "}purpose.
+              <span className="italic text-[#C8A248]">
+                Waiting.
               </span>
             </h2>
 
-            <p className="text-[#666] text-lg leading-relaxed max-w-3xl mx-auto mb-14">
-              Every VistaVoyage experience contributes toward sustainability,
-              conservation, and empowering communities across Africa through
-              meaningful impact initiatives.
+            <p className="text-white/65 text-sm md:text-base leading-relaxed max-w-2xl mx-auto mt-8">
+              Whether it is a business journey, an African safari
+              or an international escape, let us help you discover
+              a world of possibilities.
             </p>
 
-            <Link
-              to="/csr"
-              className="inline-flex items-center gap-4 bg-[#07110d] hover:bg-[#d4af37] hover:text-[#07110d] text-white px-10 py-5 rounded-full uppercase tracking-[0.25em] text-[11px] font-semibold transition-all duration-500"
-            >
-              Explore Our Impact
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
+              <Link
+                to="/appointments"
+                className="inline-flex items-center justify-center gap-4 bg-[#C8A248] text-black px-9 py-5 uppercase tracking-[0.2em] text-[10px] font-bold hover:bg-white transition-all duration-500"
+              >
+                Plan Your Journey
+                <ArrowRight size={16} />
+              </Link>
 
-              <ArrowRight size={16} />
-            </Link>
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center gap-4 border border-white/40 text-white px-9 py-5 uppercase tracking-[0.2em] text-[10px] font-bold hover:border-[#C8A248] hover:text-[#C8A248] transition-all duration-500"
+              >
+                Get In Touch
+                <ArrowUpRight size={16} />
+              </Link>
+            </div>
+
+            <p className="text-white/35 text-[9px] uppercase tracking-[0.35em] mt-16">
+              VistaVoyage Travel Group
+            </p>
           </Reveal>
         </div>
       </section>

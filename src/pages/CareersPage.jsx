@@ -1,306 +1,762 @@
+
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  MapPin, Briefcase, Clock, ChevronRight, ArrowDown,
-  Globe, TrendingUp, GraduationCap, Users, Leaf, Award,
-  Heart, Search, Filter, X, Handshake
-} from 'lucide-react';
+
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { useSEO, ORGANIZATION_SCHEMA, buildBreadcrumbSchema } from '../utils/seo';
+import {
+  useSEO,
+  ORGANIZATION_SCHEMA,
+  buildBreadcrumbSchema
+} from '../utils/seo';
 
 const CULTURE = [
-  { icon: Globe,         title: 'Travel Opportunities',    desc: 'Explore Africa and beyond as part of your role. Familiarisation trips are a core part of our team culture.' },
-  { icon: TrendingUp,    title: 'Career Growth',            desc: 'Clear progression paths, leadership programmes and internal promotions across all departments.' },
-  { icon: GraduationCap, title: 'Professional Development', desc: 'Funded training, industry certifications, mentorship and access to global travel conferences.' },
-  { icon: Handshake,     title: 'Inclusive Workplace',      desc: 'A diverse, welcoming team where every voice matters and every background is celebrated.' },
-  { icon: Leaf,          title: 'Conservation Impact',      desc: 'Work that directly supports wildlife conservation and sustainable tourism across Africa.' },
-  { icon: Award,         title: 'Competitive Benefits',     desc: 'Medical cover, performance bonuses, travel perks, flexible working and team retreats.' },
+  {
+    number: '01',
+    title: 'A world beyond the ordinary',
+    description:
+      'Be part of an industry that connects people, cultures and destinations. Our work is centred on creating meaningful travel experiences across Africa and beyond.'
+  },
+  {
+    number: '02',
+    title: 'A culture of collaboration',
+    description:
+      'Great journeys are built through teamwork. We value shared ideas, open communication and the contribution each individual brings to the wider team.'
+  },
+  {
+    number: '03',
+    title: 'Room to develop',
+    description:
+      'The travel industry is constantly evolving. We encourage curiosity, continuous learning and the development of skills that strengthen both individual and collective performance.'
+  },
+  {
+    number: '04',
+    title: 'Purposeful experiences',
+    description:
+      'Every itinerary, destination and client interaction is an opportunity to create something memorable and contribute to a more connected world.'
+  }
 ];
 
-const DEPT_COLORS = {
-  Sales:       { bg: 'bg-blue-50',    text: 'text-blue-700',    dot: 'bg-blue-400' },
-  Operations:  { bg: 'bg-green-50',   text: 'text-green-700',   dot: 'bg-green-400' },
-  Marketing:   { bg: 'bg-purple-50',  text: 'text-purple-700',  dot: 'bg-purple-400' },
-  Finance:     { bg: 'bg-yellow-50',  text: 'text-yellow-700',  dot: 'bg-yellow-400' },
-  HR:          { bg: 'bg-pink-50',    text: 'text-pink-700',    dot: 'bg-pink-400' },
-  Technology:  { bg: 'bg-indigo-50',  text: 'text-indigo-700',  dot: 'bg-indigo-400' },
-  default:     { bg: 'bg-slate-50',   text: 'text-slate-600',   dot: 'bg-slate-400' },
+const IMAGES = {
+  hero: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1800&q=90',
+  culture: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=1400&q=85',
+  team: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1400&q=85'
 };
 
+const formatDeadline = (deadline) => {
+  if (!deadline) return null;
 
+  const date = new Date(deadline);
+
+  if (Number.isNaN(date.getTime())) return null;
+
+  return date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+};
+
+const isJobActive = (job, now) => {
+  if (!job.deadline) return true;
+
+  const deadline = new Date(job.deadline);
+
+  if (Number.isNaN(deadline.getTime())) return true;
+
+  return deadline >= now;
+};
+
+const SectionLabel = ({ children }) => (
+  <p className="text-[#a98742] text-[10px] md:text-xs font-semibold uppercase tracking-[0.28em] mb-4">
+    {children}
+  </p>
+);
+
+const SectionTitle = ({ children, light = false }) => (
+  <h2
+    className={`font-serif text-3xl md:text-4xl lg:text-[48px] leading-[1.15] tracking-[-0.035em] ${
+      light ? 'text-white' : 'text-[#171b18]'
+    }`}
+  >
+    {children}
+  </h2>
+);
+
+const CultureItem = ({ item }) => (
+  <div className="border-t border-[#0b3d2e]/15 pt-6 pb-7">
+    <div className="flex items-start gap-5">
+      <span className="text-[#a98742] text-[11px] tracking-widest pt-1">
+        {item.number}
+      </span>
+
+      <div>
+        <h3 className="text-[#171b18] text-lg font-medium mb-3">
+          {item.title}
+        </h3>
+
+        <p className="text-[#666b66] text-sm leading-7 max-w-xl">
+          {item.description}
+        </p>
+      </div>
+    </div>
+  </div>
+);
+
+const JobRow = ({ job }) => {
+  const deadline = formatDeadline(job.deadline);
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45 }}
+      className="group border-t border-[#e7e8e4] py-7 md:py-9"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr_auto] gap-5 lg:gap-10 items-center">
+
+        <div>
+          <p className="text-[10px] uppercase tracking-[0.2em] text-[#a98742] mb-3">
+            {job.department || 'Career opportunity'}
+          </p>
+
+          <h3 className="text-xl md:text-2xl font-serif text-[#171b18] leading-snug group-hover:text-[#0b3d2e] transition-colors">
+            {job.title}
+          </h3>
+
+          {job.description && (
+            <p className="text-sm text-[#747974] leading-6 mt-3 max-w-xl line-clamp-2">
+              {job.description}
+            </p>
+          )}
+        </div>
+
+        <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs text-[#747974]">
+          {job.location && (
+            <span>{job.location}</span>
+          )}
+
+          {job.employmentType && (
+            <span>{job.employmentType}</span>
+          )}
+
+          {job.experience && (
+            <span>{job.experience}</span>
+          )}
+
+          {job.salary && (
+            <span className="text-[#0b3d2e] font-semibold">
+              {job.salary}
+            </span>
+          )}
+
+          {deadline && (
+            <span className="w-full text-[#999e98]">
+              Application closes {deadline}
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center gap-5 lg:justify-end">
+          <Link
+            to={`/careers/${job._id}`}
+            className="text-xs font-semibold text-[#555c56] hover:text-[#0b3d2e] transition-colors whitespace-nowrap"
+          >
+            View details
+          </Link>
+
+          <Link
+            to={`/careers/apply?jobId=${job._id}`}
+            className="inline-flex items-center justify-center bg-[#0b3d2e] text-white px-6 py-3 text-xs font-semibold tracking-wide hover:bg-[#a98742] hover:text-[#171b18] transition-all duration-300 whitespace-nowrap"
+          >
+            Apply now
+          </Link>
+        </div>
+
+      </div>
+    </motion.article>
+  );
+};
 
 export default function CareersPage() {
-  const [jobs, setJobs]         = useState([]);
-  const [loading, setLoading]   = useState(true);
-  const [search, setSearch]     = useState('');
-  const [deptFilter, setDept]   = useState('All');
-  const [typeFilter, setType]   = useState('All');
+  const [jobs, setJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [deptFilter, setDept] = useState('All');
+  const [typeFilter, setType] = useState('All');
   const [showFilters, setShowFilters] = useState(false);
 
   useSEO(
-    'Careers at VistaVoyage | Travel Jobs in Nairobi, Kenya',
-    'Join the VistaVoyage team — explore open positions in luxury travel, safari operations, sales, marketing and more. Build your career with Africa\'s premier travel company in Nairobi.',
+    'Careers at VistaVoyage | Travel Careers in Nairobi, Kenya',
+    'Explore career opportunities at VistaVoyage Travel Group. Discover opportunities in travel, tourism, safari operations, sales, marketing and more.',
     '/careers',
     undefined,
-    [ORGANIZATION_SCHEMA, buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Careers', path: '/careers' }])]
+    [
+      ORGANIZATION_SCHEMA,
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Careers', path: '/careers' }
+      ])
+    ]
   );
 
   useEffect(() => {
-    const load = () =>
-      fetch('/api/careers/jobs?status=published')
-        .then(r => r.ok ? r.json() : Promise.reject())
-        .then(d => { setJobs(Array.isArray(d) ? d : []); setLoading(false); })
-        .catch(() => { setJobs([]); setLoading(false); });
+    let isMounted = true;
 
-    load();
-    const interval = setInterval(load, 60000); // refresh every 60 seconds
-    return () => clearInterval(interval);
+    const loadJobs = async () => {
+      try {
+        const response = await fetch('/api/careers/jobs?status=published');
+
+        if (!response.ok) {
+          throw new Error('Unable to retrieve vacancies.');
+        }
+
+        const data = await response.json();
+
+        if (isMounted) {
+          setJobs(Array.isArray(data) ? data : []);
+          setLoading(false);
+        }
+      } catch (error) {
+        if (isMounted) {
+          setJobs([]);
+          setLoading(false);
+        }
+      }
+    };
+
+    loadJobs();
+
+    const interval = setInterval(loadJobs, 60000);
+
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
   }, []);
 
   const now = new Date();
-  const activeJobs = jobs.filter(j => !j.deadline || new Date(j.deadline) >= now);
-  const departments = ['All', ...new Set(activeJobs.map(j => j.department).filter(Boolean))];
-  const types = ['All', ...new Set(activeJobs.map(j => j.employmentType).filter(Boolean))];
 
-  const filtered = activeJobs.filter(j => {
-    const matchSearch = !search || j.title.toLowerCase().includes(search.toLowerCase()) || j.department?.toLowerCase().includes(search.toLowerCase());
-    const matchDept = deptFilter === 'All' || j.department === deptFilter;
-    const matchType = typeFilter === 'All' || j.employmentType === typeFilter;
+  const activeJobs = jobs.filter((job) => isJobActive(job, now));
+
+  const departments = [
+    'All',
+    ...new Set(
+      activeJobs
+        .map((job) => job.department)
+        .filter(Boolean)
+    )
+  ];
+
+  const types = [
+    'All',
+    ...new Set(
+      activeJobs
+        .map((job) => job.employmentType)
+        .filter(Boolean)
+    )
+  ];
+
+  const filtered = activeJobs.filter((job) => {
+    const searchTerm = search.toLowerCase();
+
+    const matchSearch =
+      !searchTerm ||
+      job.title?.toLowerCase().includes(searchTerm) ||
+      job.department?.toLowerCase().includes(searchTerm) ||
+      job.location?.toLowerCase().includes(searchTerm);
+
+    const matchDept =
+      deptFilter === 'All' || job.department === deptFilter;
+
+    const matchType =
+      typeFilter === 'All' || job.employmentType === typeFilter;
+
     return matchSearch && matchDept && matchType;
   });
 
-  const dc = (dept) => DEPT_COLORS[dept] || DEPT_COLORS.default;
+  const clearFilters = () => {
+    setSearch('');
+    setDept('All');
+    setType('All');
+  };
 
   return (
-    <div className="min-h-screen bg-white font-sans">
+    <div className="min-h-screen bg-white font-sans overflow-hidden">
       <Navbar />
 
-      {/* ── Hero ── */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=1600&q=80"
-            alt="VistaVoyage team" className="w-full h-full object-cover" />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(11,61,46,0.93) 0%, rgba(11,61,46,0.78) 55%, rgba(0,0,0,0.55) 100%)' }} />
-        </div>
+      {/* HERO */}
+      <section className="relative pt-32 md:pt-40 pb-20 md:pb-28 bg-white">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
 
-        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto pt-24">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent/20 border border-accent/30 rounded-full mb-8">
-            <Heart size={13} className="text-accent" />
-            <span className="text-accent text-[10px] font-black uppercase tracking-[0.3em]">We're Hiring</span>
-          </motion.div>
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_0.9fr] gap-14 lg:gap-20 items-center">
 
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-            className="font-serif text-5xl md:text-7xl text-white leading-tight mb-6">
-            Build Your Career<br />
-            <span className="text-accent italic">With VistaVoyage</span>
-          </motion.h1>
+            <motion.div
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+            >
+              <SectionLabel>
+                Careers at VistaVoyage
+              </SectionLabel>
 
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-            className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-            Join a passionate team creating unforgettable African travel experiences. Shape careers, inspire journeys, protect wildlife.
-          </motion.p>
+              <h1 className="font-serif text-[43px] sm:text-5xl md:text-6xl lg:text-[76px] leading-[1.05] tracking-[-0.045em] text-[#171b18] mb-8">
+                Be part of
+                <br />
+                <span className="italic text-[#0b3d2e]">
+                  something
+                </span>
+                <br />
+                extraordinary.
+              </h1>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="#positions"
-              className="inline-flex items-center gap-2 bg-accent text-primary px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-white transition-all shadow-lg shadow-accent/30">
-              View Open Positions <ChevronRight size={16} />
-            </a>
-            <a href="#culture"
-              className="inline-flex items-center gap-2 border border-white/30 text-white px-8 py-4 rounded-full font-bold text-sm uppercase tracking-widest hover:bg-white/10 transition-all">
-              Learn About Our Culture <ArrowDown size={16} />
-            </a>
-          </motion.div>
+              <p className="text-[#686e68] text-base md:text-lg leading-8 max-w-xl mb-10">
+                A career in travel is an opportunity to connect people
+                with places, create meaningful experiences and help
+                shape the way the world is explored.
+              </p>
 
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}
-            className="mt-16 grid grid-cols-3 gap-8 max-w-sm mx-auto">
-            {[['6+', 'Years']].map(([n, l]) => (
-              <div key={l} className="text-center">
-                <p className="text-accent font-serif text-3xl font-bold">{n}</p>
-                <p className="text-white/40 text-xs uppercase tracking-widest mt-1">{l}</p>
+              <div className="flex flex-wrap items-center gap-6">
+                <a
+                  href="#positions"
+                  className="inline-flex items-center justify-center bg-[#0b3d2e] text-white px-8 py-4 text-xs font-semibold tracking-widest uppercase hover:bg-[#a98742] hover:text-[#171b18] transition-all duration-300"
+                >
+                  Explore opportunities
+                </a>
+
+                <a
+                  href="#our-culture"
+                  className="text-xs uppercase tracking-widest font-semibold text-[#454b45] hover:text-[#a98742] transition-colors"
+                >
+                  Discover our culture
+                </a>
               </div>
-            ))}
-          </motion.div>
-        </div>
 
-        <motion.div animate={{ y: [0, 10, 0] }} transition={{ repeat: Infinity, duration: 2.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/30">
-          <ArrowDown size={24} />
-        </motion.div>
+              <div className="mt-14 pt-7 border-t border-[#e8e9e5] max-w-md">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-[#a98742] mb-2">
+                  Our perspective
+                </p>
+
+                <p className="font-serif text-xl text-[#252b26]">
+                  Where passion for travel meets purpose.
+                </p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 25 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.15 }}
+              className="relative"
+            >
+              <div className="relative h-[380px] md:h-[520px] overflow-hidden">
+                <img
+                  src={IMAGES.hero}
+                  alt="Professionals collaborating in a modern workplace"
+                  className="w-full h-full object-cover"
+                  fetchPriority="high"
+                />
+              </div>
+
+              <div className="absolute -bottom-7 left-5 md:-left-8 bg-[#0b3d2e] text-white p-6 md:p-8 max-w-[250px]">
+                <p className="font-serif text-2xl md:text-3xl leading-tight mb-3">
+                  Every journey begins with people.
+                </p>
+
+                <div className="w-12 h-[2px] bg-[#c8a248]" />
+              </div>
+
+              <div className="absolute top-6 right-6 w-16 h-16 border border-white/50 pointer-events-none" />
+            </motion.div>
+
+          </div>
+        </div>
       </section>
 
-      {/* ── Culture ── */}
-      <section id="culture" className="py-24 px-6 bg-[#f9f8f6]">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="text-accent text-xs uppercase tracking-[0.4em] font-bold mb-3">Life at VistaVoyage</p>
-            <h2 className="font-serif text-4xl md:text-5xl text-primary mb-4">Why Join Our Team</h2>
-            <p className="text-primary/50 max-w-xl mx-auto">More than a job — a mission to connect people with the wonders of Africa.</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {CULTURE.map((c, i) => (
-              <motion.div key={c.title}
-                initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.08 }} viewport={{ once: true }}
-                className="bg-white rounded-2xl p-8 shadow-sm border border-primary/5 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group">
-                <div className="w-12 h-12 bg-black rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                  <c.icon size={22} className="text-white" />
-                </div>
-                <h3 className="font-bold text-primary text-lg mb-2">{c.title}</h3>
-                <p className="text-primary/50 text-sm leading-relaxed">{c.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* INTRODUCTION */}
+      <section className="py-24 md:py-32 bg-[#f7f7f4]">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
 
-      {/* ── Visual strip ── */}
-      <div className="grid grid-cols-4 h-40 md:h-56 overflow-hidden">
-        {[
-          'https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=80',
-          'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80',
-          'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&q=80',
-          'https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=600&q=80',
-        ].map((src, i) => (
-          <div key={i} className="overflow-hidden">
-            <img src={src} alt="" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
-          </div>
-        ))}
-      </div>
+          <div className="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-24">
 
-      {/* ── Open Positions ── */}
-      <section id="positions" className="py-24 px-6 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <p className="text-accent text-xs uppercase tracking-[0.4em] font-bold mb-3">Join Us</p>
-            <h2 className="font-serif text-4xl md:text-5xl text-primary mb-4">Open Positions</h2>
-            <p className="text-primary/50 max-w-xl mx-auto">Find your perfect role and become part of Africa's premier travel company.</p>
-          </div>
+            <div>
+              <SectionLabel>
+                The VistaVoyage approach
+              </SectionLabel>
 
-          {/* Search + Filters */}
-          <div className="flex flex-col sm:flex-row gap-3 mb-8">
-            <div className="flex-1 flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-xl px-4 py-3">
-              <Search size={15} className="text-primary/30 flex-shrink-0" />
-              <input value={search} onChange={e => setSearch(e.target.value)}
-                placeholder="Search by title or department..."
-                className="bg-transparent outline-none text-sm text-primary placeholder:text-primary/30 flex-1" />
-              {search && <button onClick={() => setSearch('')}><X size={14} className="text-primary/30 hover:text-primary" /></button>}
+              <SectionTitle>
+                Travel is our industry.
+                <span className="italic text-[#0b3d2e]">
+                  {" "}People are our foundation.
+                </span>
+              </SectionTitle>
             </div>
-            <button onClick={() => setShowFilters(!showFilters)}
-              className={`flex items-center gap-2 px-5 py-3 rounded-xl border text-sm font-semibold transition-all ${showFilters ? 'bg-primary text-white border-primary' : 'border-primary/15 text-primary/60 hover:border-primary/30'}`}>
-              <Filter size={14} /> Filters {(deptFilter !== 'All' || typeFilter !== 'All') && <span className="w-2 h-2 bg-accent rounded-full" />}
-            </button>
+
+            <div className="lg:pt-10">
+              <p className="text-[#606660] text-base md:text-lg leading-8 mb-6">
+                At VistaVoyage Travel Group, we believe exceptional
+                travel experiences begin with people who care about
+                the details, understand the value of service and
+                take pride in their work.
+              </p>
+
+              <p className="text-[#777d77] text-sm md:text-base leading-8">
+                From destination planning and client relations to
+                travel operations and business development, every
+                role contributes to the experiences we create and
+                the relationships we build.
+              </p>
+
+              <div className="mt-9 w-20 h-[2px] bg-[#c8a248]" />
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* CULTURE */}
+      <section
+        id="our-culture"
+        className="py-24 md:py-32 bg-white scroll-mt-24"
+      >
+        <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
+
+          <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-14 lg:gap-24">
+
+            <div>
+              <SectionLabel>
+                Life at VistaVoyage
+              </SectionLabel>
+
+              <SectionTitle>
+                A workplace shaped by curiosity, collaboration and ambition.
+              </SectionTitle>
+
+              <p className="text-[#747a74] text-sm leading-7 mt-7 max-w-md">
+                We are building an environment where people can
+                contribute, exchange ideas and develop alongside
+                a growing travel business.
+              </p>
+
+              <div className="mt-10 h-[320px] md:h-[430px] overflow-hidden">
+                <img
+                  src={IMAGES.culture}
+                  alt="Contemporary professional workspace"
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="lg:pt-8">
+              {CULTURE.map((item) => (
+                <CultureItem
+                  key={item.number}
+                  item={item}
+                />
+              ))}
+
+              <div className="mt-8 bg-[#f7f7f4] p-7 md:p-9">
+                <p className="text-[10px] uppercase tracking-[0.22em] text-[#a98742] mb-3">
+                  What matters to us
+                </p>
+
+                <p className="font-serif text-2xl md:text-3xl text-[#171b18] leading-snug">
+                  Thoughtful service. Shared ambition. Meaningful journeys.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* VISUAL STORYTELLING */}
+      <section className="relative h-[360px] md:h-[500px] overflow-hidden">
+        <img
+          src={IMAGES.team}
+          alt="Colleagues working together"
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+
+        <div className="absolute inset-0 bg-[#0b3d2e]/65" />
+
+        <div className="relative z-10 max-w-7xl mx-auto h-full px-6 md:px-10 lg:px-16 flex items-center">
+          <div className="max-w-2xl">
+            <SectionLabel>
+              The people behind the journeys
+            </SectionLabel>
+
+            <h2 className="font-serif text-4xl md:text-6xl text-white leading-tight">
+              Good journeys are never created alone.
+            </h2>
+
+            <p className="text-white/75 text-sm md:text-base leading-7 mt-6 max-w-lg">
+              It takes different perspectives, shared knowledge
+              and a commitment to getting the details right.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* OPEN POSITIONS */}
+      <section
+        id="positions"
+        className="py-24 md:py-32 bg-white scroll-mt-24"
+      >
+        <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
+
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+
+            <div className="max-w-2xl">
+              <SectionLabel>
+                Opportunities
+              </SectionLabel>
+
+              <SectionTitle>
+                Find your place in our journey.
+              </SectionTitle>
+
+              <p className="text-[#777d77] text-sm md:text-base leading-7 mt-5 max-w-xl">
+                Explore current opportunities and discover where
+                your experience, ideas and ambitions could take you.
+              </p>
+            </div>
+
+            <div className="text-left md:text-right">
+              <p className="font-serif text-4xl text-[#0b3d2e]">
+                {loading ? '...' : filtered.length}
+              </p>
+
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#888e88] mt-1">
+                {loading ? 'Checking opportunities' : 'Available positions'}
+              </p>
+            </div>
+
           </div>
 
-          <AnimatePresence>
-            {showFilters && (
-              <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
-                className="overflow-hidden mb-6">
-                <div className="bg-primary/3 rounded-2xl p-5 flex flex-wrap gap-6">
-                  <div>
-                    <p className="text-xs font-bold text-primary/40 uppercase tracking-widest mb-2">Department</p>
-                    <div className="flex flex-wrap gap-2">
-                      {departments.map(d => (
-                        <button key={d} onClick={() => setDept(d)}
-                          className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${deptFilter === d ? 'bg-primary text-white' : 'bg-white border border-primary/10 text-primary/50 hover:border-primary/30'}`}>
-                          {d}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-primary/40 uppercase tracking-widest mb-2">Type</p>
-                    <div className="flex flex-wrap gap-2">
-                      {types.map(t => (
-                        <button key={t} onClick={() => setType(t)}
-                          className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${typeFilter === t ? 'bg-primary text-white' : 'bg-white border border-primary/10 text-primary/50 hover:border-primary/30'}`}>
-                          {t}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {/* SEARCH AND FILTERS */}
+          <div className="border-y border-[#e7e8e4] py-5 mb-2">
 
-          {/* Results count */}
-          <p className="text-xs text-primary/40 font-medium mb-6">
-            {loading ? 'Loading...' : `${filtered.length} position${filtered.length !== 1 ? 's' : ''} found`}
+            <div className="flex flex-col md:flex-row gap-4 md:items-center justify-between">
+
+              <div className="flex-1 max-w-xl">
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search by position, department or location"
+                  aria-label="Search job vacancies"
+                  className="w-full bg-transparent border-b border-[#dfe1dc] py-3 text-sm text-[#252b26] outline-none placeholder:text-[#a1a6a0] focus:border-[#0b3d2e] transition-colors"
+                />
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowFilters(!showFilters)}
+                aria-expanded={showFilters}
+                className="text-xs uppercase tracking-widest font-semibold text-[#0b3d2e] hover:text-[#a98742] transition-colors text-left md:text-right"
+              >
+                {showFilters ? 'Close filters' : 'Refine search'}
+                <span className="ml-3 text-[#a98742]">
+                  {showFilters ? '−' : '+'}
+                </span>
+              </button>
+
+            </div>
+
+            <AnimatePresence>
+              {showFilters && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="overflow-hidden"
+                >
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 pb-4">
+
+                    <div>
+                      <label
+                        htmlFor="department-filter"
+                        className="block text-[10px] uppercase tracking-[0.2em] text-[#888e88] mb-3"
+                      >
+                        Department
+                      </label>
+
+                      <select
+                        id="department-filter"
+                        value={deptFilter}
+                        onChange={(e) => setDept(e.target.value)}
+                        className="w-full max-w-sm bg-white border-b border-[#dfe1dc] py-3 text-sm text-[#252b26] outline-none focus:border-[#0b3d2e]"
+                      >
+                        {departments.map((department) => (
+                          <option key={department} value={department}>
+                            {department === 'All' ? 'All departments' : department}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="employment-filter"
+                        className="block text-[10px] uppercase tracking-[0.2em] text-[#888e88] mb-3"
+                      >
+                        Employment type
+                      </label>
+
+                      <select
+                        id="employment-filter"
+                        value={typeFilter}
+                        onChange={(e) => setType(e.target.value)}
+                        className="w-full max-w-sm bg-white border-b border-[#dfe1dc] py-3 text-sm text-[#252b26] outline-none focus:border-[#0b3d2e]"
+                      >
+                        {types.map((type) => (
+                          <option key={type} value={type}>
+                            {type === 'All' ? 'All employment types' : type}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* JOB RESULTS */}
+          <div className="mt-7">
+
+            {loading ? (
+              <div className="space-y-8 py-6">
+                {[1, 2, 3].map((item) => (
+                  <div
+                    key={item}
+                    className="border-t border-[#e7e8e4] py-8 animate-pulse"
+                  >
+                    <div className="h-3 w-28 bg-[#eeeeea] mb-5" />
+                    <div className="h-7 w-2/3 bg-[#eeeeea] mb-4" />
+                    <div className="h-3 w-1/3 bg-[#eeeeea]" />
+                  </div>
+                ))}
+              </div>
+            ) : filtered.length > 0 ? (
+              <>
+                {filtered.map((job) => (
+                  <JobRow
+                    key={job._id}
+                    job={job}
+                  />
+                ))}
+
+                <div className="border-t border-[#e7e8e4]" />
+              </>
+            ) : (
+              <div className="py-24 text-center border-t border-[#e7e8e4]">
+
+                <p className="font-serif text-2xl md:text-3xl text-[#252b26] mb-4">
+                  {activeJobs.length === 0 && !search && deptFilter === 'All' && typeFilter === 'All'
+                    ? 'No current vacancies.'
+                    : 'No matching opportunities.'}
+                </p>
+
+                <p className="text-sm text-[#888e88] leading-7 max-w-md mx-auto mb-7">
+                  {activeJobs.length === 0 && !search && deptFilter === 'All' && typeFilter === 'All'
+                    ? 'There are no published positions at the moment. We welcome you to check back for future opportunities.'
+                    : 'Try adjusting your search or clearing the filters to see other available positions.'}
+                </p>
+
+                {(search || deptFilter !== 'All' || typeFilter !== 'All') && (
+                  <button
+                    type="button"
+                    onClick={clearFilters}
+                    className="text-xs uppercase tracking-widest font-semibold text-[#0b3d2e] border-b border-[#c8a248] pb-2 hover:text-[#a98742] transition-colors"
+                  >
+                    Clear search filters
+                  </button>
+                )}
+
+              </div>
+            )}
+
+          </div>
+
+          <p className="text-[10px] text-[#a0a59f] mt-8">
+            Published opportunities are refreshed automatically.
           </p>
 
-          {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {[1,2,3,4].map(i => <div key={i} className="h-52 bg-primary/5 rounded-2xl animate-pulse" />)}
-            </div>
-          ) : filtered.length === 0 ? (
-            <div className="text-center py-24">
-              <Briefcase size={48} className="mx-auto mb-4 text-primary/20" />
-              {search || deptFilter !== 'All' || typeFilter !== 'All' ? (
-                <>
-                  <p className="text-primary/40 text-lg mb-2">No positions match your search.</p>
-                  <button onClick={() => { setSearch(''); setDept('All'); setType('All'); }}
-                    className="text-accent text-sm underline">Clear filters</button>
-                </>
-              ) : (
-                <>
-                  <p className="text-primary/50 text-lg font-medium mb-2">No open positions right now.</p>
-                  <p className="text-primary/35 text-sm">Check back soon or send a speculative application below.</p>
-                </>
-              )}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {filtered.map((job, i) => {
-                const c = dc(job.department);
-                return (
-                  <motion.div key={job._id}
-                    initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.05 }} viewport={{ once: true }}
-                    className="group bg-white border border-primary/8 rounded-2xl p-7 hover:shadow-xl hover:border-accent/20 transition-all duration-300">
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="flex-1 min-w-0 pr-3">
-                        <h3 className="font-bold text-primary text-xl mb-2 group-hover:text-accent transition-colors leading-tight">{job.title}</h3>
-                        <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full ${c.bg} ${c.text}`}>
-                          <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />{job.department}
-                        </span>
-                      </div>
-                      {job.deadline && (
-                        <span className="text-xs text-primary/30 bg-primary/5 px-3 py-1 rounded-full whitespace-nowrap flex-shrink-0">
-                          Closes {new Date(job.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
-                        </span>
-                      )}
-                    </div>
+        </div>
+      </section>
 
-                    <div className="flex flex-wrap gap-4 text-sm text-primary/40 mb-5">
-                      {job.location && <span className="flex items-center gap-1.5"><MapPin size={13} />{job.location}</span>}
-                      {job.employmentType && <span className="flex items-center gap-1.5"><Clock size={13} />{job.employmentType}</span>}
-                      {job.experience && <span className="flex items-center gap-1.5"><Briefcase size={13} />{job.experience}</span>}
-                      {job.salary && <span className="flex items-center gap-1.5 text-accent font-semibold">{job.salary}</span>}
-                    </div>
+      {/* SPECULATIVE APPLICATION */}
+      <section className="bg-[#f7f7f4] py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-16">
 
-                    {job.description && (
-                      <p className="text-primary/50 text-sm leading-relaxed mb-6 line-clamp-2">{job.description}</p>
-                    )}
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 items-center">
 
-                    <div className="flex gap-3">
-                      <Link to={`/careers/${job._id}`}
-                        className="flex-1 text-center border border-primary/15 text-primary/70 text-sm font-semibold py-2.5 rounded-xl hover:bg-primary/5 hover:border-primary/30 transition-all">
-                        View Details
-                      </Link>
-                      <Link to={`/careers/apply?jobId=${job._id}`}
-                        className="flex-1 text-center bg-primary text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-accent hover:text-primary transition-all">
-                        Apply Now
-                      </Link>
-                    </div>
-                  </motion.div>
-                );
-              })}
+            <div>
+              <SectionLabel>
+                Stay connected
+              </SectionLabel>
+
+              <SectionTitle>
+                Don't see the right opportunity?
+              </SectionTitle>
+
+              <p className="text-[#737973] text-sm md:text-base leading-7 max-w-2xl mt-5">
+                We recognise that great talent does not always align
+                with an advertised vacancy. If you believe your
+                experience and interests could contribute to
+                VistaVoyage, we welcome you to get in touch.
+              </p>
             </div>
-          )}
+
+            <div>
+              <Link
+                to="/careers/apply"
+                className="inline-flex items-center justify-center bg-[#0b3d2e] text-white px-8 py-4 text-xs font-semibold uppercase tracking-widest hover:bg-[#a98742] hover:text-[#171b18] transition-all duration-300"
+              >
+                Submit an enquiry
+              </Link>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="bg-[#0b3d2e] py-20 md:py-28">
+        <div className="max-w-5xl mx-auto px-6 text-center">
+
+          <SectionLabel>
+            Your next chapter
+          </SectionLabel>
+
+          <h2 className="font-serif text-4xl md:text-6xl text-white leading-tight mb-7">
+            Let's create journeys
+            <br />
+            <span className="italic text-[#c8a248]">
+              worth remembering.
+            </span>
+          </h2>
+
+          <p className="text-white/65 text-sm md:text-base leading-7 max-w-xl mx-auto mb-9">
+            Explore opportunities to become part of a team
+            passionate about travel, people and exceptional experiences.
+          </p>
+
+          <a
+            href="#positions"
+            className="inline-flex items-center justify-center bg-[#c8a248] text-[#171b18] px-9 py-4 text-xs uppercase tracking-widest font-semibold hover:bg-white transition-colors duration-300"
+          >
+            Explore open positions
+          </a>
+
         </div>
       </section>
 

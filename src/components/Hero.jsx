@@ -1,158 +1,102 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from "react";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight, CalendarDays } from "lucide-react";
+import festiveImage from "../assets/Festive.png";
 
-import skuVideo from '../assets/sku.mp4';
-import airVideo from '../assets/air.mp4';
-
-const slides = [
-  {
-    id: 'corporate',
-    title: 'Corporate',
-    highlight: 'Travel',
-    subtitle: 'Global Precision',
-    description:
-      'Elite travel logistics crafted for executives who demand seamless movement across continents.',
-    path: '/corporate',
-    type: 'video',
-  },
-  {
-    id: 'leisure',
-    title: 'Luxury',
-    highlight: 'Safaris',
-    subtitle: 'Untamed Elegance',
-    description:
-      'Private African journeys designed with precision, exclusivity, and unforgettable wilderness immersion.',
-    path: '/tours',
-    type: 'video',
-  },
-];
-
-const Hero = ({ skipBrandIntro = false }) => {
-  const [index, setIndex] = useState(0);
-  const [intro, setIntro] = useState(!skipBrandIntro);
-
-  useEffect(() => {
-    if (skipBrandIntro) return;
-
-    const t = setTimeout(() => setIntro(false), 2500);
-
-    return () => clearTimeout(t);
-  }, [skipBrandIntro]);
-
-  useEffect(() => {
-    if (!intro) {
-      const i = setInterval(() => {
-        setIndex((p) => (p + 1) % slides.length);
-      }, 7000);
-
-      return () => clearInterval(i);
-    }
-  }, [intro]);
-
+const Hero = () => {
   return (
-    <div className="relative h-screen w-full overflow-hidden bg-black text-white">
+    <section className="relative min-h-[85vh] w-full overflow-hidden bg-white">
+      {/* Festive Background */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `url(${festiveImage})`,
+        }}
+      />
 
-      {/* ===== BACKGROUND ===== */}
-      <AnimatePresence mode="wait">
-        <motion.video
-          key={index}
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-60"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-        >
-          {/* First slide uses POST video */}
-          <source
-            src={index === 0 ? airVideo : skuVideo}
-            type="video/mp4"
-          />
-        </motion.video>
-      </AnimatePresence>
+      {/* Soft Overlay */}
+      <div className="absolute inset-0 bg-white/20" />
 
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/90 z-10" />
+      {/* Main Content */}
+      <div className="relative z-10 flex min-h-[85vh] items-center justify-center px-5 py-20 text-center">
+        <div className="mx-auto flex w-full max-w-5xl flex-col items-center">
 
-      {/* ===== INTRO ===== */}
-      <AnimatePresence>
-        {intro && (
+          {/* Small Intro */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="mb-5 text-xs font-semibold uppercase tracking-[0.35em] text-[#073D32] sm:text-sm"
+          >
+            VistaVoyage Travel Group
+          </motion.p>
+
+          {/* Christmas Heading */}
+          <motion.h1
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.2 }}
+            className="whitespace-nowrap font-serif text-[clamp(2rem,5.5vw,6rem)] font-medium leading-[1.02] tracking-tight text-[#073D32]"
+          >
+            Merry{" "}
+            <span className="italic text-[#B58A32]">
+              Christmas
+            </span>
+          </motion.h1>
+
+          {/* Supporting Text */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="mt-6 max-w-2xl text-sm leading-7 text-[#073D32] sm:text-base md:text-lg"
+          >
+            From all of us at Vista Voyage Travel Group, may your Christmas be filled with love,
+            joy, peace, and wonderful meaningful moments and the blessing of being together. 
+            Wherever you are, may you feel at home in the hearts of those who love you.
+            Merry Christmas to you and your loved ones. 🎄
+          </motion.p>
+
+          {/* Buttons */}
           <motion.div
-            className="absolute inset-0 z-20 flex items-center justify-center text-center"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row"
+          >
+            <Link
+              to="/tours"
+              className="group inline-flex items-center gap-3 rounded-full bg-[#073D32] px-8 py-4 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:bg-[#0B5142] hover:shadow-xl"
+            >
+              Explore Our Journeys
+              <ArrowRight
+                size={18}
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </Link>
+
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-3 rounded-full border border-[#073D32] bg-white/80 px-8 py-4 text-sm font-semibold text-[#073D32] backdrop-blur-sm transition-all duration-300 hover:bg-[#073D32] hover:text-white"
+            >
+              <CalendarDays size={18} />
+              Plan Your Next Journey
+            </Link>
+          </motion.div>
+
+          {/* Closing Message */}
+          <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            transition={{ duration: 1, delay: 0.9 }}
+            className="mt-10 font-serif text-lg italic text-[#073D32] sm:text-xl"
           >
-            <div>
-              <p className="text-6xl md:text-9xl font-serif">
-                Beyond
-                <span className="italic text-accent"> Ordinary</span>
-              </p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* ===== MAIN ===== */}
-      {!intro && (
-        <div className="relative z-20 h-full flex items-center justify-center px-6 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.5, ease: 'easeOut' }}
-            className="max-w-5xl"
-          >
-            <p className="text-accent tracking-[0.6em] text-xs md:text-sm mb-6 uppercase font-bold">
-              Hallmark of Luxury Travel
-            </p>
-
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-white leading-tight tracking-tight mb-12">
-              Luxury African Safaris &amp;<br />
-              <span className="italic text-accent">Bespoke Travel Experiences</span>
-            </h1>
-
-            <div className="flex flex-col md:flex-row items-center justify-center gap-6">
-              {index === 0 && (
-                <Link
-                  to="/corporate"
-                  className="px-10 py-4 border border-white/30 rounded-full text-[10px] uppercase tracking-[0.3em] font-bold transition-all backdrop-blur-sm bg-white/5 text-white hover:bg-accent hover:border-accent"
-                >
-                  Corporate Travels
-                </Link>
-              )}
-              <Link
-                to="/tours"
-                className="px-10 py-4 border border-white/30 rounded-full text-[10px] uppercase tracking-[0.3em] font-bold transition-all backdrop-blur-sm bg-white/5 text-white hover:bg-accent hover:border-accent"
-              >
-                Our Experiences
-              </Link>
-              <Link
-                to="/appointments"
-                className="px-10 py-4 border border-white/30 rounded-full text-[10px] uppercase tracking-[0.3em] font-bold transition-all backdrop-blur-sm bg-white/5 text-white hover:bg-accent hover:border-accent"
-              >
-                Plan Your Journey
-              </Link>
-              <Link
-                to="/blogs"
-                className="px-10 py-4 border border-white/30 rounded-full text-[10px] uppercase tracking-[0.3em] font-bold transition-all backdrop-blur-sm bg-white/5 text-white hover:bg-accent hover:border-accent"
-              >
-                Updates and News
-              </Link>
-            </div>
-          </motion.div>
+            Travel beautifully. Celebrate meaningfully.
+          </motion.p>
         </div>
-      )}
-
-      {/* ===== SCROLL INDICATOR ===== */}
-      {!intro && (
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/40 text-[9px] tracking-[0.5em] uppercase font-bold animate-pulse">
-          Scroll
-        </div>
-      )}
-    </div>
+      </div>
+    </section>
   );
 };
 

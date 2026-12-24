@@ -1,165 +1,281 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import Reveal from '../components/Reveal';
-import { ArrowRight, Globe, BarChart3, ShieldCheck, Headphones } from 'lucide-react';
-import { useSEO, ORGANIZATION_SCHEMA, buildBreadcrumbSchema } from '../utils/seo';
+
+import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+
+import sarovaLogo from "../assets/saro.jpg";
+import serenaLogo from "../assets/serena hotel.png";
+import kenyaAirwaysLogo from "../assets/kenya airways.jfif";
+import magicalKenyaLogo from "../assets/Magical kenya.jpeg";
+import kataLogo from "../assets/kata.png";
+import toskLogo from "../assets/tosk.jfif";
+import iataLogo from "../assets/IATAa.jfif";
+import africaTravelSistersLogo from "../assets/ats.jpeg";
+
+const partners = [
+  {
+    name: "Sarova Hotels",
+    logo: sarovaLogo,
+    url: "https://www.sarovahotels.com",
+  },
+  {
+    name: "Serena Hotels",
+    logo: serenaLogo,
+    url: "https://www.serenahotels.com",
+  },
+  {
+    name: "Kenya Airways",
+    logo: kenyaAirwaysLogo,
+    url: "https://www.kenya-airways.com",
+  },
+  {
+    name: "Magical Kenya",
+    logo: magicalKenyaLogo,
+    url: "https://magicalkenya.com",
+  },
+  {
+    name: "IATA",
+    logo: iataLogo,
+    url: "https://www.iata.org",
+  },
+  {
+    name: "KATA",
+    logo: kataLogo,
+    url: "https://katakenya.org",
+  },
+  {
+    name: "TOSK",
+    logo: toskLogo,
+    url: "https://tosk.or.ke",
+  },
+  {
+    name: "Africa Travel Sisters",
+    logo: africaTravelSistersLogo,
+    url: "https://africatravelsisters.com/",
+  },
+];
+
+const partnerCategories = [
+  "Hotels and Resorts",
+  "Airlines and Aviation",
+  "Tour Operators and Destination Management Companies",
+  "Transport and Mobility Providers",
+  "Experiences and Attractions",
+  "Corporate Organisations",
+];
 
 const BecomePartner = () => {
-  useSEO(
-    'Partner with VistaVoyage | Hotels, Airlines & Tour Operators',
-    'Join the VistaVoyage partner network — hotels, resorts, airlines, tour operators and corporate travel providers. Reach elite travellers across Africa and globally.',
-    '/partners',
-    undefined,
-    [ORGANIZATION_SCHEMA, buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Partner with Us', path: '/partners' }])]
-  );
-  const benefits = [
-    {
-      icon: <Globe className="text-accent" size={32} />,
-      title: "Global Reach",
-      description: "Expand your business to new markets and connect with elite travelers worldwide."
-    },
-    {
-      icon: <BarChart3 className="text-accent" size={32} />,
-      title: "Growth & Analytics",
-      description: "Access powerful tools to track performance and optimize your service offerings."
-    },
-    {
-      icon: <ShieldCheck className="text-accent" size={32} />,
-      title: "Trust & Security",
-      description: "Join a curated network of reliable partners with secure payment systems."
-    },
-    {
-      icon: <Headphones className="text-accent" size={32} />,
-      title: "Dedicated Support",
-      description: "Get personalized assistance from our partner success team 24/7."
-    }
-  ];
-
   return (
-    <div className="bg-white min-h-screen">
-      <Navbar />
-      
-      {/* Hero Section */}
-      <section className="relative pt-40 pb-20 bg-primary overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/src/assets/hero.jpeg')] bg-cover bg-center opacity-80"></div>
-        <div className="absolute inset-0 bg-black/40"></div>
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-3xl">
-            <Reveal>
-              <h1 className="text-5xl md:text-7xl font-serif text-white mb-8 leading-tight">
-                Partner with <span className="italic text-accent">VistaVoyage</span>
-              </h1>
-              <p className="text-xl text-white/80 mb-10 leading-relaxed font-medium">
-                Join our global network of elite travel providers and corporate partners. 
-                Together, we define the future of luxury travel.
-              </p>
-              <Link 
-                to="/partners/apply" 
-                className="inline-flex items-center gap-3 px-10 py-5 bg-accent text-white rounded-full font-bold hover:bg-accent/90 transition-all shadow-xl shadow-accent/20 group"
-              >
-                Apply Now
-                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </Reveal>
+    <main className="bg-white text-[#202522]">
+      {/* Hero */}
+      <section className="px-6 md:px-16 lg:px-24 pt-36 pb-24">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-4xl">
+            <p className="text-[#c8a248] uppercase tracking-[0.28em] text-xs font-semibold mb-7">
+              Partnerships
+            </p>
+
+            <h1 className="text-4xl md:text-6xl lg:text-7xl leading-[1.08] tracking-tight font-light text-[#0b3d2e]">
+              Strong partnerships.
+              <br />
+              <span className="font-semibold">
+                Exceptional journeys.
+              </span>
+            </h1>
+
+            <p className="mt-8 text-base md:text-lg leading-8 text-gray-600 max-w-2xl">
+              We believe meaningful travel experiences are built through
+              strong relationships. At VistaVoyage, we work with trusted
+              industry partners to deliver thoughtful travel solutions and
+              memorable experiences.
+            </p>
+
+            <Link
+              to="/partners/apply"
+              className="inline-flex items-center gap-4 mt-10 bg-[#0b3d2e] text-white px-8 py-4 text-sm tracking-wide hover:bg-[#145541] transition-colors duration-300"
+            >
+              Become a Partner
+              <ArrowRight size={17} />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Benefits Section */}
-      <section className="py-24 bg-surface">
-        <div className="container mx-auto px-6">
-          <div className="text-center max-w-2xl mx-auto mb-20">
-            <Reveal>
-              <h2 className="text-4xl font-serif text-slate-950 mb-6 hover:text-accent transition-colors duration-500 cursor-default">Why partner with us?</h2>
-              <p className="text-primary/60 font-medium">
-                We provide the platform, technology, and support you need to scale your travel business 
-                and reach the world's most discerning clients.
-              </p>
-            </Reveal>
+      {/* Existing Partners */}
+      <section className="px-6 md:px-16 lg:px-24 py-20 border-t border-gray-100">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-2xl mb-14">
+            <p className="text-[#c8a248] uppercase tracking-[0.25em] text-xs font-semibold mb-4">
+              Our Network
+            </p>
+
+            <h2 className="text-3xl md:text-4xl font-light text-[#0b3d2e] leading-tight">
+              Partners and industry affiliations
+            </h2>
+
+            <p className="mt-5 text-gray-600 leading-7">
+              We value the relationships and industry connections that
+              strengthen our ability to serve travellers. These are some of
+              the organisations within our network.
+            </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {benefits.map((benefit, index) => (
-              <Reveal key={index} delay={index * 0.1}>
-                <div className="p-8 bg-white rounded-3xl shadow-sm hover:shadow-xl transition-all duration-500 border border-primary/5 group h-full">
-                  <div className="mb-6 p-4 bg-surface rounded-2xl w-fit group-hover:bg-accent/10 transition-colors">
-                    {benefit.icon}
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-950 mb-4 group-hover:text-accent transition-colors duration-500 cursor-default">{benefit.title}</h3>
-                  <p className="text-primary/60 leading-relaxed text-sm font-medium">
-                    {benefit.description}
-                  </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-12">
+            {partners.map((partner) => (
+              <a
+                key={partner.name}
+                href={partner.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit ${partner.name} website`}
+                className="group flex flex-col items-center justify-center min-h-[150px] border border-gray-100 px-5 py-7 hover:border-[#c8a248]/60 transition-colors duration-300"
+              >
+                <div className="h-20 w-full flex items-center justify-center">
+                  <img
+                    src={partner.logo}
+                    alt={`${partner.name} logo`}
+                    className="max-h-16 max-w-[85%] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
                 </div>
-              </Reveal>
+
+                <div className="flex items-center gap-2 mt-5">
+                  <span className="text-sm text-gray-700 font-medium">
+                    {partner.name}
+                  </span>
+                  <ArrowUpRight
+                    size={13}
+                    className="text-[#c8a248] opacity-0 group-hover:opacity-100 transition-opacity"
+                  />
+                </div>
+              </a>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Requirements Section */}
-      <section className="py-24">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row gap-16 items-center">
-            <div className="md:w-1/2">
-              <Reveal>
-                <h2 className="text-4xl font-serif text-slate-950 mb-8 hover:text-accent transition-colors duration-500 cursor-default">Who can apply?</h2>
-                <div className="space-y-6">
-                  {[
-                    { title: "Hotels & Resorts", desc: "Luxury accommodations with exceptional service standards." },
-                    { title: "Airlines & Private Jets", desc: "Premium air travel providers and charter services." },
-                    { title: "Tour Operators", desc: "Expert local guides and unique experience creators." },
-                    { title: "Corporate Travel", desc: "Specialized services for business and MICE travel." }
-                  ].map((item, i) => (
-                    <div key={i} className="flex gap-4">
-                      <div className="mt-1.5 w-2 h-2 rounded-full bg-accent flex-shrink-0"></div>
-                      <div>
-                        <h4 className="font-bold text-primary">{item.title}</h4>
-                        <p className="text-primary/60 text-sm">{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
-            </div>
-            <div className="md:w-1/2">
-              <Reveal>
-                <div className="bg-primary p-12 rounded-[3rem] text-white">
-                  <h3 className="text-3xl font-serif mb-6">Partner Standards</h3>
-                  <p className="text-white/70 mb-8 leading-relaxed">
-                    To maintain our commitment to excellence, we carefully review every application. 
-                    Partners are expected to maintain high ratings and follow our quality guidelines.
-                  </p>
-                  <ul className="space-y-4 mb-10">
-                    <li className="flex items-center gap-3 text-sm font-medium">
-                      <div className="w-1.5 h-1.5 bg-accent rounded-full"></div>
-                      Valid business registration and licenses
-                    </li>
-                    <li className="flex items-center gap-3 text-sm font-medium">
-                      <div className="w-1.5 h-1.5 bg-accent rounded-full"></div>
-                      Minimum 2 years of proven operation
-                    </li>
-                    <li className="flex items-center gap-3 text-sm font-medium">
-                      <div className="w-1.5 h-1.5 bg-accent rounded-full"></div>
-                      Exceptional customer service track record
-                    </li>
-                  </ul>
-                  <Link 
-                    to="/partners/apply" 
-                    className="block text-center py-4 bg-white text-primary rounded-2xl font-bold hover:bg-accent hover:text-white transition-all"
-                  >
-                    Start Application
-                  </Link>
-                </div>
-              </Reveal>
-            </div>
+      {/* Partnership Approach */}
+      <section className="px-6 md:px-16 lg:px-24 py-24 border-t border-gray-100">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 lg:gap-24">
+          <div>
+            <p className="text-[#c8a248] uppercase tracking-[0.25em] text-xs font-semibold mb-5">
+              Working Together
+            </p>
+
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-light text-[#0b3d2e] leading-tight">
+              A network built on shared ambition.
+            </h2>
+          </div>
+
+          <div className="flex flex-col justify-center">
+            <p className="text-gray-600 leading-8">
+              Our approach to partnerships is rooted in professionalism,
+              reliability and a shared commitment to quality. We seek
+              relationships that create value, encourage collaboration and
+              contribute to better travel experiences.
+            </p>
+
+            <p className="text-gray-600 leading-8 mt-5">
+              Whether you represent an established hospitality brand, a
+              destination management company or a specialist travel service,
+              we welcome opportunities to build meaningful working
+              relationships.
+            </p>
           </div>
         </div>
       </section>
 
-      <Footer />
-    </div>
+      {/* Who We Work With */}
+      <section className="px-6 md:px-16 lg:px-24 py-20 border-t border-gray-100">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-2xl mb-12">
+            <p className="text-[#c8a248] uppercase tracking-[0.25em] text-xs font-semibold mb-4">
+              Collaboration
+            </p>
+
+            <h2 className="text-3xl md:text-4xl font-light text-[#0b3d2e]">
+              Who we work with
+            </h2>
+
+            <p className="mt-5 text-gray-600 leading-7">
+              We are open to collaborating with established and emerging
+              businesses across the travel and hospitality industry.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12">
+            {partnerCategories.map((category, index) => (
+              <div
+                key={category}
+                className="py-6 border-b border-gray-200 flex items-center gap-5"
+              >
+                <span className="text-xs text-[#c8a248] tabular-nums">
+                  0{index + 1}
+                </span>
+
+                <p className="text-base text-gray-700">{category}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Partnership Standards */}
+      <section className="px-6 md:px-16 lg:px-24 py-24 border-t border-gray-100">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 lg:gap-24">
+          <div>
+            <p className="text-[#c8a248] uppercase tracking-[0.25em] text-xs font-semibold mb-5">
+              Our Standards
+            </p>
+
+            <h2 className="text-3xl md:text-4xl font-light text-[#0b3d2e] leading-tight">
+              Partnerships grounded in trust and professionalism.
+            </h2>
+          </div>
+
+          <div>
+            <p className="text-gray-600 leading-8">
+              We value partners who demonstrate professionalism, transparent
+              business practices and a commitment to delivering quality
+              services.
+            </p>
+
+            <p className="text-gray-600 leading-8 mt-5">
+              Our aim is to establish dependable relationships that support
+              efficient operations, excellent service delivery and lasting
+              business growth.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="px-6 md:px-16 lg:px-24 py-24 border-t border-gray-100">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-10">
+          <div className="max-w-2xl">
+            <p className="text-[#c8a248] uppercase tracking-[0.25em] text-xs font-semibold mb-5">
+              Let's Connect
+            </p>
+
+            <h2 className="text-3xl md:text-5xl font-light text-[#0b3d2e] leading-tight">
+              Let's build something meaningful together.
+            </h2>
+
+            <p className="mt-6 text-gray-600 leading-7 max-w-xl">
+              Get in touch with our team and explore opportunities to work
+              together.
+            </p>
+          </div>
+
+          <Link
+            to="/partners/apply"
+            className="inline-flex items-center justify-center gap-4 bg-[#0b3d2e] text-white px-8 py-4 text-sm tracking-wide hover:bg-[#145541] transition-colors duration-300 shrink-0"
+          >
+            Apply to Partner
+            <ArrowRight size={17} />
+          </Link>
+        </div>
+      </section>
+    </main>
   );
 };
 
