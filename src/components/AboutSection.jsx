@@ -5,8 +5,8 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import Reveal from './Reveal';
 
 import tanzaniaVideo from '../assets/Tanzania.mp4';
-import kenyaVideo from '../assets/kenya.mov';
-import ugandaVideo from '../assets/uganda.mp4';
+import kenyaVideo from '../assets/kenya.MOV';
+import ugandaVideo from '../assets/uganda.MP4';
 
 const AboutSection = () => {
   const services = [
