@@ -11,7 +11,7 @@ import {
 import Reveal from './Reveal';
 
 // YOUR LOCAL ASSETS
-import experiencesImage from '../assets/closeup.JPG';
+import experiencesImage from '../assets/closeup.jpg';
 import journeysImage from '../assets/Maasai.jpeg';
 import worldwideImage from '../assets/capp.jpg';
 import bespokeImage from '../assets/Lamu Cultural Festival.jpeg';

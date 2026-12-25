@@ -6,11 +6,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import Reveal from "./Reveal";
 
 // ================= ASSETS =================
-import rallyImage from "../assets/racing.JPG";
+import rallyImage from "../assets/racing.jpg";
 import maraImage from "../assets/Maasai.jpeg";
 import lamuImage from "../assets/Lamu Cultural Festival.jpeg";
-import afconImage from "../assets/afc.JPG";
-import amboseliImage from "../assets/closeup.JPG";
+import afconImage from "../assets/afc.jpg";
+import amboseliImage from "../assets/closeup.jpg";
 
 const GREEN = "#0B3D2E";
 const GOLD = "#C8A248";
